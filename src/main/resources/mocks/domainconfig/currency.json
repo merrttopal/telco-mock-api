@@ -1,0 +1,7 @@
+[
+  { "id": "TRY", "code": "TRY", "name": "Turkish Lira",  "symbol": "₺",  "decimals": 2, "isActive": true, "@type": "ReferenceData" },
+  { "id": "EUR", "code": "EUR", "name": "Euro",          "symbol": "€",  "decimals": 2, "isActive": true, "@type": "ReferenceData" },
+  { "id": "USD", "code": "USD", "name": "US Dollar",     "symbol": "$",  "decimals": 2, "isActive": true, "@type": "ReferenceData" },
+  { "id": "GBP", "code": "GBP", "name": "Pound Sterling","symbol": "£",  "decimals": 2, "isActive": true, "@type": "ReferenceData" },
+  { "id": "JPY", "code": "JPY", "name": "Japanese Yen",  "symbol": "¥",  "decimals": 0, "isActive": true, "@type": "ReferenceData" }
+]

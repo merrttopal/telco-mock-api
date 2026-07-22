@@ -1,0 +1,8 @@
+[
+  { "id": "TR", "code": "TR", "name": "Türkiye",         "iso3": "TUR", "phonePrefix": "+90", "currency": "TRY", "isActive": true, "@type": "ReferenceData" },
+  { "id": "DE", "code": "DE", "name": "Germany",         "iso3": "DEU", "phonePrefix": "+49", "currency": "EUR", "isActive": true, "@type": "ReferenceData" },
+  { "id": "GB", "code": "GB", "name": "United Kingdom",  "iso3": "GBR", "phonePrefix": "+44", "currency": "GBP", "isActive": true, "@type": "ReferenceData" },
+  { "id": "US", "code": "US", "name": "United States",   "iso3": "USA", "phonePrefix": "+1",  "currency": "USD", "isActive": true, "@type": "ReferenceData" },
+  { "id": "NL", "code": "NL", "name": "Netherlands",     "iso3": "NLD", "phonePrefix": "+31", "currency": "EUR", "isActive": true, "@type": "ReferenceData" },
+  { "id": "JP", "code": "JP", "name": "Japan",           "iso3": "JPN", "phonePrefix": "+81", "currency": "JPY", "isActive": true, "@type": "ReferenceData" }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "bill-acct-1001",
+    "href": "/tmf-api/accountManagement/v4/billingAccount/bill-acct-1001",
+    "name": "Demo Customer One - Master Account",
+    "description": "Primary billing account",
+    "state": "active",
+    "accountType": "Consumer",
+    "lastModified": "2026-05-01T08:00:00Z",
+    "creditLimit": { "unit": "TRY", "value": 5000.00, "@type": "Money" },
+    "currentBalance": { "unit": "TRY", "value": 0.00, "@type": "Money" },
+    "relatedParty": [{ "id": "cust-1001", "name": "Demo Customer One", "role": "Customer", "@type": "RelatedParty" }],
+    "paymentPlan": [{ "planType": "monthly", "priority": 1, "@type": "PaymentPlan" }],
+    "@type": "BillingAccount", "@baseType": "Entity"
+  },
+  {
+    "id": "bill-acct-1077",
+    "href": "/tmf-api/accountManagement/v4/billingAccount/bill-acct-1077",
+    "name": "Demo Customer Two - Master Account",
+    "state": "active",
+    "accountType": "Consumer",
+    "lastModified": "2026-05-22T10:00:00Z",
+    "creditLimit": { "unit": "TRY", "value": 3000.00, "@type": "Money" },
+    "currentBalance": { "unit": "TRY", "value": 549.90, "@type": "Money" },
+    "relatedParty": [{ "id": "cust-1077", "name": "Demo Customer Two", "role": "Customer", "@type": "RelatedParty" }],
+    "@type": "BillingAccount", "@baseType": "Entity"
+  },
+  {
+    "id": "bill-acct-2050",
+    "href": "/tmf-api/accountManagement/v4/billingAccount/bill-acct-2050",
+    "name": "Demo Enterprise B.V. - Corporate Account",
+    "state": "active",
+    "accountType": "Enterprise",
+    "lastModified": "2026-04-01T09:30:00Z",
+    "creditLimit": { "unit": "TRY", "value": 250000.00, "@type": "Money" },
+    "currentBalance": { "unit": "TRY", "value": 14970.00, "@type": "Money" },
+    "relatedParty": [{ "id": "cust-2050", "name": "Demo Enterprise B.V.", "role": "Customer", "@type": "RelatedParty", "@referredType": "Organization" }],
+    "paymentPlan": [{ "planType": "quarterly", "priority": 1, "@type": "PaymentPlan" }],
+    "@type": "BillingAccount", "@baseType": "Entity"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "code": "MERRT-VALIDATION",
+  "reason": "Validation failed",
+  "message": "One or more request fields failed validation.",
+  "status": "400",
+  "referenceError": "https://api.merrt.com.tr/docs/errors#validation",
+  "@type": "Error"
+}

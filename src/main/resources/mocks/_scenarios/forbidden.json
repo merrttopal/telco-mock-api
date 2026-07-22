@@ -1,0 +1,8 @@
+{
+  "code": "MERRT-FORBIDDEN",
+  "reason": "Forbidden",
+  "message": "The caller is not permitted to perform this operation.",
+  "status": "403",
+  "referenceError": "https://api.merrt.com.tr/docs/errors#forbidden",
+  "@type": "Error"
+}

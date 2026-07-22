@@ -1,0 +1,47 @@
+[
+  {
+    "id": "rcr-001",
+    "href": "/tmf-api/paymentManagement/v1/recurringPayment/rcr-001",
+    "description": "Monthly fibre bundle subscription",
+    "amount": { "unit": "TRY", "value": 899.90, "@type": "Money" },
+    "frequency": "MONTHLY",
+    "startDate": "2026-01-15",
+    "nextDebitDate": "2026-06-15",
+    "lastDebitDate": "2026-05-15",
+    "status": "ACTIVE",
+    "createdDate": "2026-01-10T09:00:00Z",
+    "payer": { "id": "cust-1001", "@type": "RelatedParty", "role": "Payer" },
+    "paymentMethod": { "id": "pm-cust-1001-visa", "@type": "PaymentMethodRef" },
+    "@type": "RecurringPayment", "@baseType": "Entity"
+  },
+  {
+    "id": "rcr-002",
+    "href": "/tmf-api/paymentManagement/v1/recurringPayment/rcr-002",
+    "description": "Monthly mobile plan subscription",
+    "amount": { "unit": "TRY", "value": 549.90, "@type": "Money" },
+    "frequency": "MONTHLY",
+    "startDate": "2025-08-22",
+    "nextDebitDate": "2026-06-22",
+    "lastDebitDate": "2026-05-22",
+    "status": "ACTIVE",
+    "createdDate": "2025-08-20T10:30:00Z",
+    "payer": { "id": "cust-1077", "@type": "RelatedParty", "role": "Payer" },
+    "paymentMethod": { "id": "pm-cust-1077-mc", "@type": "PaymentMethodRef" },
+    "@type": "RecurringPayment", "@baseType": "Entity"
+  },
+  {
+    "id": "rcr-003",
+    "href": "/tmf-api/paymentManagement/v1/recurringPayment/rcr-003",
+    "description": "Quarterly enterprise pool fee",
+    "amount": { "unit": "TRY", "value": 14970.00, "@type": "Money" },
+    "frequency": "QUARTERLY",
+    "startDate": "2026-01-01",
+    "nextDebitDate": "2026-07-01",
+    "lastDebitDate": "2026-04-01",
+    "status": "ACTIVE",
+    "createdDate": "2025-12-15T08:00:00Z",
+    "payer": { "id": "cust-2050", "@type": "RelatedParty", "role": "Payer", "@referredType": "Organization" },
+    "paymentMethod": { "id": "pm-cust-2050-bank-transfer", "@type": "PaymentMethodRef" },
+    "@type": "RecurringPayment", "@baseType": "Entity"
+  }
+]

@@ -1,0 +1,85 @@
+[
+  {
+    "id": "svc-fiber-9001",
+    "href": "/tmf-api/serviceInventoryManagement/v4/service/svc-fiber-9001",
+    "name": "Fibre Connectivity - 1 Gbps",
+    "category": "CFS",
+    "state": "active",
+    "serviceType": "CustomerFacingService",
+    "isServiceEnabled": true,
+    "isStateful": true,
+    "startDate": "2024-03-12T10:00:00Z",
+    "endDate": null,
+    "serviceDate": "2024-03-12T10:00:00Z",
+    "relatedParty": [{ "id": "cust-1001", "name": "Demo Customer One", "role": "Customer", "@type": "RelatedParty" }],
+    "product": { "id": "prod-asset-9001", "@type": "ProductRef", "@referredType": "Product" },
+    "supportingService": [
+      { "id": "rfs-onboard-port-9001", "name": "Access port reservation", "@type": "ServiceRef", "@referredType": "ResourceFacingService" },
+      { "id": "rfs-router-config-9001", "name": "CPE auto-provisioning", "@type": "ServiceRef", "@referredType": "ResourceFacingService" }
+    ],
+    "serviceCharacteristic": [
+      { "name": "downloadSpeed", "value": 1000, "valueType": "Number", "@type": "Characteristic" },
+      { "name": "uploadSpeed", "value": 1000, "valueType": "Number", "@type": "Characteristic" },
+      { "name": "ipv6Enabled", "value": true, "valueType": "Boolean", "@type": "Characteristic" }
+    ],
+    "@type": "Service", "@baseType": "Entity"
+  },
+  {
+    "id": "svc-mobile-9002",
+    "href": "/tmf-api/serviceInventoryManagement/v4/service/svc-mobile-9002",
+    "name": "Mobile Voice + Data",
+    "category": "CFS",
+    "state": "active",
+    "serviceType": "CustomerFacingService",
+    "isServiceEnabled": true,
+    "startDate": "2025-08-22T09:00:00Z",
+    "serviceDate": "2025-08-22T09:00:00Z",
+    "relatedParty": [{ "id": "cust-1077", "name": "Demo Customer Two", "role": "Customer", "@type": "RelatedParty" }],
+    "product": { "id": "prod-asset-9002", "@type": "ProductRef", "@referredType": "Product" },
+    "supportingService": [
+      { "id": "rfs-hlr-9002", "name": "HLR provisioning", "@type": "ServiceRef", "@referredType": "ResourceFacingService" }
+    ],
+    "serviceCharacteristic": [
+      { "name": "msisdn", "value": "+90 555 000 0077", "valueType": "String", "@type": "Characteristic" },
+      { "name": "is5gEnabled", "value": true, "valueType": "Boolean", "@type": "Characteristic" }
+    ],
+    "@type": "Service", "@baseType": "Entity"
+  },
+  {
+    "id": "svc-enterprise-9003",
+    "href": "/tmf-api/serviceInventoryManagement/v4/service/svc-enterprise-9003",
+    "name": "Enterprise Data Pool",
+    "category": "CFS",
+    "state": "active",
+    "serviceType": "CustomerFacingService",
+    "isServiceEnabled": true,
+    "startDate": "2026-01-01T00:00:00Z",
+    "serviceDate": "2026-01-01T00:00:00Z",
+    "relatedParty": [{ "id": "cust-2050", "name": "Demo Enterprise B.V.", "role": "Customer", "@type": "RelatedParty", "@referredType": "Organization" }],
+    "product": { "id": "prod-asset-9003", "@type": "ProductRef", "@referredType": "Product" },
+    "supportingService": [
+      { "id": "rfs-pool-shaping-9003", "name": "Traffic shaping policy", "@type": "ServiceRef", "@referredType": "ResourceFacingService" },
+      { "id": "rfs-sla-monitor-9003", "name": "SLA monitoring", "@type": "ServiceRef", "@referredType": "ResourceFacingService" }
+    ],
+    "serviceCharacteristic": [
+      { "name": "poolSize", "value": 500, "valueType": "Number", "@type": "Characteristic" },
+      { "name": "maxLines", "value": 50, "valueType": "Number", "@type": "Characteristic" }
+    ],
+    "@type": "Service", "@baseType": "Entity"
+  },
+  {
+    "id": "svc-mobile-9004",
+    "href": "/tmf-api/serviceInventoryManagement/v4/service/svc-mobile-9004",
+    "name": "Mobile Voice + Data (suspended)",
+    "category": "CFS",
+    "state": "inactive",
+    "stateReason": "Payment overdue >30 days",
+    "serviceType": "CustomerFacingService",
+    "isServiceEnabled": false,
+    "startDate": "2024-09-10T00:00:00Z",
+    "endDate": "2026-04-15T08:00:00Z",
+    "relatedParty": [{ "id": "cust-9501", "name": "Demo Customer Churned", "role": "Customer", "@type": "RelatedParty" }],
+    "product": { "id": "prod-asset-9004", "@type": "ProductRef", "@referredType": "Product" },
+    "@type": "Service", "@baseType": "Entity"
+  }
+]

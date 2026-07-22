@@ -1,0 +1,8 @@
+{
+  "code": "MERRT-TIMEOUT",
+  "reason": "Gateway timeout",
+  "message": "The upstream system did not respond within the configured time window.",
+  "status": "504",
+  "referenceError": "https://api.merrt.com.tr/docs/errors#timeout",
+  "@type": "Error"
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "category-postpaid",
+    "href": "/tmf-api/productCatalogManagement/v4/category/category-postpaid",
+    "name": "Postpaid Plans",
+    "description": "Monthly subscription plans with billing in arrears.",
+    "version": "4.0",
+    "lifecycleStatus": "ACTIVE",
+    "lastUpdate": "{{__now}}",
+    "isRoot": true,
+    "validFor": { "startDateTime": "2024-01-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productOffering": [
+      { "id": "offer-infinity-fiber", "name": "Infinity Fiber Bundle", "@type": "ProductOfferingRef", "@referredType": "ProductOffering" },
+      { "id": "offer-standard-mobile", "name": "Standard Mobile Plan", "@type": "ProductOfferingRef", "@referredType": "ProductOffering" },
+      { "id": "offer-pro-mobile", "name": "Pro Mobile Plan 100GB", "@type": "ProductOfferingRef", "@referredType": "ProductOffering" }
+    ],
+    "@type": "Category",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/Category.json"
+  },
+  {
+    "id": "category-prepaid",
+    "href": "/tmf-api/productCatalogManagement/v4/category/category-prepaid",
+    "name": "Prepaid Plans",
+    "description": "Pay-as-you-go plans with top-up based credit.",
+    "version": "4.0",
+    "lifecycleStatus": "ACTIVE",
+    "lastUpdate": "{{__now}}",
+    "isRoot": true,
+    "validFor": { "startDateTime": "2024-01-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productOffering": [
+      { "id": "offer-flex-prepaid", "name": "Flex Prepaid 10GB", "@type": "ProductOfferingRef", "@referredType": "ProductOffering" },
+      { "id": "offer-traveler-roaming", "name": "Traveler Roaming Pack", "@type": "ProductOfferingRef", "@referredType": "ProductOffering" }
+    ],
+    "@type": "Category",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/Category.json"
+  },
+  {
+    "id": "category-fibre",
+    "href": "/tmf-api/productCatalogManagement/v4/category/category-fibre",
+    "name": "Fibre Broadband",
+    "description": "High-speed fibre internet for home and small business.",
+    "version": "4.0",
+    "lifecycleStatus": "ACTIVE",
+    "lastUpdate": "{{__now}}",
+    "isRoot": true,
+    "validFor": { "startDateTime": "2024-01-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productOffering": [
+      { "id": "offer-infinity-fiber", "name": "Infinity Fiber Bundle", "@type": "ProductOfferingRef", "@referredType": "ProductOffering" },
+      { "id": "offer-home-essentials", "name": "Home Essentials 100Mbps", "@type": "ProductOfferingRef", "@referredType": "ProductOffering" }
+    ],
+    "@type": "Category",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/Category.json"
+  },
+  {
+    "id": "category-enterprise-mobile",
+    "href": "/tmf-api/productCatalogManagement/v4/category/category-enterprise-mobile",
+    "name": "Enterprise Mobile",
+    "description": "Corporate mobile plans with pooled data and SLA-backed support.",
+    "version": "4.0",
+    "lifecycleStatus": "LAUNCHED",
+    "lastUpdate": "{{__now}}",
+    "isRoot": false,
+    "parentId": "category-enterprise",
+    "validFor": { "startDateTime": "2024-06-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productOffering": [
+      { "id": "offer-enterprise-pool", "name": "Enterprise Data Pool 500GB", "@type": "ProductOfferingRef", "@referredType": "ProductOffering" }
+    ],
+    "@type": "Category",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/Category.json"
+  }
+]

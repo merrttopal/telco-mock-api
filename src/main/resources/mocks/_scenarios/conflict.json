@@ -1,0 +1,8 @@
+{
+  "code": "MERRT-CONFLICT",
+  "reason": "Resource conflict",
+  "message": "The requested operation conflicts with the current state of the resource.",
+  "status": "409",
+  "referenceError": "https://api.merrt.com.tr/docs/errors#conflict",
+  "@type": "Error"
+}

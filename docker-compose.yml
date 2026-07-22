@@ -1,0 +1,58 @@
+# =============================================================================
+# Modernized Compose stack for merrt-api-service with Cloudflare Tunnel Sidecar
+# =============================================================================
+
+services:
+  merrt-api:
+    container_name: merrt-api-service
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: ${TARGET:-jvm}
+    image: merrt/api-service:${TARGET:-jvm}
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      MERRT_JWT_SECRET: ${MERRT_JWT_SECRET}
+      MERRT_DEV_SECRET: ${MERRT_DEV_SECRET}
+      MERRT_DEMO_SECRET: ${MERRT_DEMO_SECRET}
+      MERRT_ADMIN_SECRET: ${MERRT_ADMIN_SECRET}
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75 -XX:InitialRAMPercentage=50"
+    # Security Hardening
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O-", "http://localhost:8080/telco-api/_meta/info"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+    networks:
+      - ghosthub-network
+
+  merrt-tunnel:
+    container_name: merrt-api-tunnel
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      merrt-api:
+        condition: service_healthy
+    networks:
+      - ghosthub-network
+
+networks:
+  ghosthub-network:
+    name: ghosthub_network
+    driver: bridge

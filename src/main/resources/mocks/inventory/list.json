@@ -1,0 +1,83 @@
+[
+  {
+    "id": "prod-asset-9001",
+    "href": "/tmf-api/productInventory/v4/product/prod-asset-9001",
+    "name": "Infinity Fiber Bundle (active)",
+    "description": "Active installation at Customer One's residential address.",
+    "status": "active",
+    "isBundle": true,
+    "isCustomerVisible": true,
+    "startDate": "2024-03-12T00:00:00Z",
+    "orderDate": "2024-03-01T00:00:00Z",
+    "productSerialNumber": "ONT-AC93-110A-9001",
+    "productOffering": { "id": "offer-infinity-fiber", "name": "Infinity Fiber Bundle", "@type": "ProductOfferingRef", "@referredType": "ProductOffering" },
+    "relatedParty": [{ "id": "cust-1001", "name": "Demo Customer One", "role": "Customer", "@type": "RelatedParty" }],
+    "billingAccount": { "id": "bill-acct-1001", "@type": "AccountRef", "@referredType": "BillingAccount" },
+    "productCharacteristic": [
+      { "name": "downloadSpeed", "value": 1000, "valueType": "Number", "@type": "Characteristic" },
+      { "name": "uploadSpeed", "value": 1000, "valueType": "Number", "@type": "Characteristic" },
+      { "name": "routerIncluded", "value": true, "valueType": "Boolean", "@type": "Characteristic" }
+    ],
+    "@type": "Product", "@baseType": "Entity"
+  },
+  {
+    "id": "prod-asset-9002",
+    "href": "/tmf-api/productInventory/v4/product/prod-asset-9002",
+    "name": "Pro Mobile Plan 100GB (active)",
+    "status": "active",
+    "isBundle": false,
+    "isCustomerVisible": true,
+    "startDate": "2025-08-22T00:00:00Z",
+    "orderDate": "2025-08-20T00:00:00Z",
+    "productSerialNumber": "SIM-AC93-208B-9002",
+    "productOffering": { "id": "offer-pro-mobile", "name": "Pro Mobile Plan 100GB", "@type": "ProductOfferingRef", "@referredType": "ProductOffering" },
+    "relatedParty": [{ "id": "cust-1077", "name": "Demo Customer Two", "role": "Customer", "@type": "RelatedParty" }],
+    "billingAccount": { "id": "bill-acct-1077", "@type": "AccountRef", "@referredType": "BillingAccount" },
+    "productCharacteristic": [
+      { "name": "msisdn", "value": "+90 555 000 0077", "valueType": "String", "@type": "Characteristic" },
+      { "name": "dataAllowance", "value": 100, "valueType": "Number", "@type": "Characteristic" },
+      { "name": "voiceMinutes", "value": -1, "valueType": "Number", "@type": "Characteristic" },
+      { "name": "is5gEnabled", "value": true, "valueType": "Boolean", "@type": "Characteristic" }
+    ],
+    "@type": "Product", "@baseType": "Entity"
+  },
+  {
+    "id": "prod-asset-9003",
+    "href": "/tmf-api/productInventory/v4/product/prod-asset-9003",
+    "name": "Enterprise Data Pool 500GB (active)",
+    "status": "active",
+    "isBundle": true,
+    "isCustomerVisible": true,
+    "startDate": "2026-01-01T00:00:00Z",
+    "orderDate": "2025-12-15T00:00:00Z",
+    "productSerialNumber": "ENT-AC93-301C-9003",
+    "productOffering": { "id": "offer-enterprise-pool", "name": "Enterprise Data Pool 500GB", "@type": "ProductOfferingRef", "@referredType": "ProductOffering" },
+    "relatedParty": [{ "id": "cust-2050", "name": "Demo Enterprise B.V.", "role": "Customer", "@type": "RelatedParty", "@referredType": "Organization" }],
+    "billingAccount": { "id": "bill-acct-2050", "@type": "AccountRef", "@referredType": "BillingAccount" },
+    "productCharacteristic": [
+      { "name": "poolSize", "value": 500, "valueType": "Number", "@type": "Characteristic" },
+      { "name": "maxLines", "value": 50, "valueType": "Number", "@type": "Characteristic" },
+      { "name": "slaUptime", "value": "99.95%", "valueType": "String", "@type": "Characteristic" }
+    ],
+    "@type": "Product", "@baseType": "Entity"
+  },
+  {
+    "id": "prod-asset-9004",
+    "href": "/tmf-api/productInventory/v4/product/prod-asset-9004",
+    "name": "Standard Mobile Plan (suspended)",
+    "status": "suspended",
+    "statusReason": "Payment overdue >30 days",
+    "isBundle": false,
+    "isCustomerVisible": true,
+    "startDate": "2024-09-10T00:00:00Z",
+    "suspendedDate": "2026-04-15T08:00:00Z",
+    "productSerialNumber": "SIM-AC93-401D-9004",
+    "productOffering": { "id": "offer-standard-mobile", "name": "Standard Mobile Plan", "@type": "ProductOfferingRef", "@referredType": "ProductOffering" },
+    "relatedParty": [{ "id": "cust-9501", "name": "Demo Customer Churned", "role": "Customer", "@type": "RelatedParty" }],
+    "productCharacteristic": [
+      { "name": "msisdn", "value": "+90 555 000 9501", "valueType": "String", "@type": "Characteristic" },
+      { "name": "dataAllowance", "value": 20, "valueType": "Number", "@type": "Characteristic" }
+    ],
+    "@type": "Product", "@baseType": "Entity"
+  }
+]

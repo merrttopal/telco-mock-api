@@ -1,0 +1,7 @@
+[
+  { "id": "segment-consumer",   "code": "CONSUMER",   "name": "Consumer",          "isActive": true, "@type": "ReferenceData" },
+  { "id": "segment-smb",        "code": "SMB",        "name": "Small Business",    "isActive": true, "@type": "ReferenceData" },
+  { "id": "segment-enterprise", "code": "ENTERPRISE", "name": "Enterprise",        "isActive": true, "@type": "ReferenceData" },
+  { "id": "segment-government", "code": "GOV",        "name": "Public Sector",     "isActive": true, "@type": "ReferenceData" },
+  { "id": "segment-reseller",   "code": "RESELLER",   "name": "Reseller / MVNO",   "isActive": true, "@type": "ReferenceData" }
+]

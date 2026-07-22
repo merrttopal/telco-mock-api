@@ -1,0 +1,37 @@
+# Build artefacts — must be regenerated inside the build container
+target/
+*.jar
+*.war
+
+# IDE / OS junk
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local config / secrets
+*.local
+.env
+.env.*
+!.env.example
+
+# VCS metadata
+.git/
+.gitattributes
+.gitignore
+
+# Documentation that doesn't need to ship with the image
+HELP.md
+plan.md
+README.md
+
+# Test outputs
+*.log
+*.tmp
+*.bak
+
+# Docker-related (avoid recursive copy)
+Dockerfile
+.dockerignore
+docker-compose*.yml

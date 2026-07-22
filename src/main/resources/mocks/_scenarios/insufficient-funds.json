@@ -1,0 +1,8 @@
+{
+  "code": "MERRT-INSUFFICIENT-FUNDS",
+  "reason": "Insufficient funds",
+  "message": "The account balance is insufficient to authorise this payment.",
+  "status": "422",
+  "referenceError": "https://api.merrt.com.tr/docs/errors#insufficient-funds",
+  "@type": "Error"
+}

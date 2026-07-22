@@ -1,0 +1,80 @@
+[
+  {
+    "id": "cust-1001",
+    "href": "/tmf-api/customerManagement/v4/customer/cust-1001",
+    "name": "Demo Customer One",
+    "partyType": "Individual",
+    "firstName": "Demo",
+    "lastName": "One",
+    "status": "ACTIVE",
+    "segment": "CONSUMER",
+    "country": "TR",
+    "preferredLanguage": "tr",
+    "creationDate": "2024-02-12T10:00:00Z",
+    "lastUpdate": "2026-05-01T09:00:00Z",
+    "contactMedium": [
+      { "mediumType": "Email", "preferred": true, "characteristic": { "emailAddress": "demo.one@example.com", "@type": "EmailContact" }, "@type": "ContactMedium" },
+      { "mediumType": "Phone", "preferred": false, "characteristic": { "phoneNumber": "+90 555 000 0001", "@type": "PhoneContact" }, "@type": "ContactMedium" }
+    ],
+    "characteristic": [
+      { "name": "loyaltyTier", "value": "Silver", "valueType": "String", "@type": "Characteristic" }
+    ],
+    "@type": "Customer", "@baseType": "Entity"
+  },
+  {
+    "id": "cust-1077",
+    "href": "/tmf-api/customerManagement/v4/customer/cust-1077",
+    "name": "Demo Customer Two",
+    "partyType": "Individual",
+    "firstName": "Demo",
+    "lastName": "Two",
+    "status": "ACTIVE",
+    "segment": "CONSUMER",
+    "country": "TR",
+    "preferredLanguage": "en",
+    "creationDate": "2025-08-20T10:00:00Z",
+    "lastUpdate": "2026-05-22T10:00:00Z",
+    "contactMedium": [
+      { "mediumType": "Email", "preferred": true, "characteristic": { "emailAddress": "demo.two@example.com", "@type": "EmailContact" }, "@type": "ContactMedium" }
+    ],
+    "characteristic": [
+      { "name": "loyaltyTier", "value": "Bronze", "valueType": "String", "@type": "Characteristic" }
+    ],
+    "@type": "Customer", "@baseType": "Entity"
+  },
+  {
+    "id": "cust-2050",
+    "href": "/tmf-api/customerManagement/v4/customer/cust-2050",
+    "name": "Demo Enterprise B.V.",
+    "partyType": "Organization",
+    "tradingName": "Demo Enterprise",
+    "status": "ACTIVE",
+    "segment": "ENTERPRISE",
+    "country": "TR",
+    "preferredLanguage": "en",
+    "creationDate": "2024-11-01T09:00:00Z",
+    "lastUpdate": "2026-04-01T09:30:00Z",
+    "contactMedium": [
+      { "mediumType": "Email", "preferred": true, "characteristic": { "emailAddress": "contact@demo-enterprise.example", "@type": "EmailContact" }, "@type": "ContactMedium" },
+      { "mediumType": "Phone", "preferred": false, "characteristic": { "phoneNumber": "+90 212 000 2050", "@type": "PhoneContact" }, "@type": "ContactMedium" }
+    ],
+    "characteristic": [
+      { "name": "annualRevenueBand", "value": "50M-100M", "valueType": "String", "@type": "Characteristic" }
+    ],
+    "@type": "Customer", "@baseType": "Entity"
+  },
+  {
+    "id": "cust-9501",
+    "href": "/tmf-api/customerManagement/v4/customer/cust-9501",
+    "name": "Demo Customer Churned",
+    "partyType": "Individual",
+    "status": "CHURNED",
+    "segment": "CONSUMER",
+    "country": "TR",
+    "preferredLanguage": "tr",
+    "creationDate": "2023-04-15T10:00:00Z",
+    "lastUpdate": "2025-12-15T15:00:00Z",
+    "statusReason": "Customer migrated to a competitor",
+    "@type": "Customer", "@baseType": "Entity"
+  }
+]

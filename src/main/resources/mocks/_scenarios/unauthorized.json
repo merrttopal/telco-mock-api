@@ -1,0 +1,8 @@
+{
+  "code": "MERRT-UNAUTHORIZED",
+  "reason": "Unauthorized",
+  "message": "Authentication credentials were missing or invalid.",
+  "status": "401",
+  "referenceError": "https://api.merrt.com.tr/docs/errors#unauthorized",
+  "@type": "Error"
+}

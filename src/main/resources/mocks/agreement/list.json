@@ -1,0 +1,63 @@
+[
+  {
+    "id": "agr-2024-001",
+    "href": "/tmf-api/agreementManagement/v4/agreement/agr-2024-001",
+    "name": "Infinity Fiber - 24-month consumer agreement",
+    "agreementType": "ProductAgreement",
+    "status": "active",
+    "documentNumber": "DOC-9001001",
+    "version": "1",
+    "initialDate": "2024-03-01T00:00:00Z",
+    "completionDate": "2024-03-12T00:00:00Z",
+    "agreementPeriod": { "startDateTime": "2024-03-12T00:00:00Z", "endDateTime": "2026-03-11T23:59:59Z", "@type": "TimePeriod" },
+    "engagedParty": [{ "id": "cust-1001", "name": "Demo Customer One", "role": "Customer", "@type": "RelatedParty" }],
+    "agreementItem": [{ "product": { "id": "offer-infinity-fiber", "name": "Infinity Fiber Bundle", "@type": "ProductRef" }, "@type": "AgreementItem" }],
+    "characteristic": [{ "name": "autoRenew", "value": "true", "valueType": "Boolean", "@type": "Characteristic" }],
+    "@type": "Agreement", "@baseType": "Entity"
+  },
+  {
+    "id": "agr-2025-002",
+    "href": "/tmf-api/agreementManagement/v4/agreement/agr-2025-002",
+    "name": "Pro Mobile - 12-month consumer agreement",
+    "agreementType": "ProductAgreement",
+    "status": "active",
+    "documentNumber": "DOC-9001002",
+    "version": "1",
+    "initialDate": "2025-08-15T00:00:00Z",
+    "completionDate": "2025-08-22T00:00:00Z",
+    "agreementPeriod": { "startDateTime": "2025-08-22T00:00:00Z", "endDateTime": "2026-08-21T23:59:59Z", "@type": "TimePeriod" },
+    "engagedParty": [{ "id": "cust-1077", "name": "Demo Customer Two", "role": "Customer", "@type": "RelatedParty" }],
+    "agreementItem": [{ "product": { "id": "offer-pro-mobile", "name": "Pro Mobile Plan 100GB", "@type": "ProductRef" }, "@type": "AgreementItem" }],
+    "@type": "Agreement", "@baseType": "Entity"
+  },
+  {
+    "id": "agr-2026-003",
+    "href": "/tmf-api/agreementManagement/v4/agreement/agr-2026-003",
+    "name": "Enterprise Data Pool - 36-month corporate agreement",
+    "agreementType": "ProductAgreement",
+    "status": "active",
+    "documentNumber": "DOC-9001003",
+    "version": "2",
+    "initialDate": "2025-12-15T00:00:00Z",
+    "completionDate": "2026-01-01T00:00:00Z",
+    "agreementPeriod": { "startDateTime": "2026-01-01T00:00:00Z", "endDateTime": "2028-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "engagedParty": [{ "id": "cust-2050", "name": "Demo Enterprise B.V.", "role": "Customer", "@type": "RelatedParty", "@referredType": "Organization" }],
+    "agreementItem": [{ "product": { "id": "offer-enterprise-pool", "name": "Enterprise Data Pool 500GB", "@type": "ProductRef" }, "@type": "AgreementItem" }],
+    "characteristic": [{ "name": "slaUptime", "value": "99.95%", "valueType": "String", "@type": "Characteristic" }],
+    "@type": "Agreement", "@baseType": "Entity"
+  },
+  {
+    "id": "agr-2023-100",
+    "href": "/tmf-api/agreementManagement/v4/agreement/agr-2023-100",
+    "name": "Legacy Mobile - expired",
+    "agreementType": "ProductAgreement",
+    "status": "expired",
+    "documentNumber": "DOC-8009100",
+    "version": "1",
+    "initialDate": "2023-04-01T00:00:00Z",
+    "completionDate": "2023-04-15T00:00:00Z",
+    "agreementPeriod": { "startDateTime": "2023-04-15T00:00:00Z", "endDateTime": "2025-12-15T23:59:59Z", "@type": "TimePeriod" },
+    "engagedParty": [{ "id": "cust-9501", "name": "Demo Customer Churned", "role": "Customer", "@type": "RelatedParty" }],
+    "@type": "Agreement", "@baseType": "Entity"
+  }
+]

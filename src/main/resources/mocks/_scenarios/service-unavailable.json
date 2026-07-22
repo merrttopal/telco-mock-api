@@ -1,0 +1,8 @@
+{
+  "code": "MERRT-SERVICE-UNAVAILABLE",
+  "reason": "Service unavailable",
+  "message": "The mock service is temporarily unavailable. Please retry later.",
+  "status": "503",
+  "referenceError": "https://api.merrt.com.tr/docs/errors#service-unavailable",
+  "@type": "Error"
+}

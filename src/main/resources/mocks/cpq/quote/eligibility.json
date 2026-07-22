@@ -1,0 +1,7 @@
+{
+  "customerId": "{{customerId}}",
+  "customerName": "{{customerName|Anonymous Customer}}",
+  "evaluationDate": "{{__now}}",
+  "eligibility": [],
+  "@type": "EligibilityResult"
+}

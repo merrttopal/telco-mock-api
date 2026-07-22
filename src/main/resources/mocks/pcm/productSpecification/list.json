@@ -1,0 +1,153 @@
+[
+  {
+    "id": "spec-fiber-1g",
+    "href": "/tmf-api/productCatalogManagement/v4/productSpecification/spec-fiber-1g",
+    "name": "Fibre 1 Gbps Specification",
+    "description": "Symmetric 1 Gbps fibre line spec with bundled router and static IPv6 support.",
+    "version": "4.0",
+    "brand": "merrt",
+    "productNumber": "FBR-1G-001",
+    "isBundle": false,
+    "lifecycleStatus": "ACTIVE",
+    "lastUpdate": "{{__now}}",
+    "validFor": { "startDateTime": "2024-01-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productSpecCharacteristic": [
+      {
+        "id": "char-download-speed", "name": "downloadSpeed", "valueType": "Number",
+        "configurable": false, "isUnique": true, "minCardinality": 1, "maxCardinality": 1,
+        "productSpecCharacteristicValue": [ { "value": 1000, "valueType": "Number", "unitOfMeasure": "Mbps", "isDefault": true, "@type": "ProductSpecCharacteristicValue" } ],
+        "@type": "ProductSpecCharacteristic"
+      },
+      {
+        "id": "char-upload-speed", "name": "uploadSpeed", "valueType": "Number",
+        "configurable": false, "isUnique": true, "minCardinality": 1, "maxCardinality": 1,
+        "productSpecCharacteristicValue": [ { "value": 1000, "valueType": "Number", "unitOfMeasure": "Mbps", "isDefault": true, "@type": "ProductSpecCharacteristicValue" } ],
+        "@type": "ProductSpecCharacteristic"
+      },
+      {
+        "id": "char-router-included", "name": "routerIncluded", "valueType": "Boolean",
+        "configurable": false, "isUnique": true, "minCardinality": 1, "maxCardinality": 1,
+        "productSpecCharacteristicValue": [ { "value": true, "valueType": "Boolean", "isDefault": true, "@type": "ProductSpecCharacteristicValue" } ],
+        "@type": "ProductSpecCharacteristic"
+      }
+    ],
+    "@type": "ProductSpecification",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/ProductSpecification.json"
+  },
+  {
+    "id": "spec-mobile-postpaid",
+    "href": "/tmf-api/productCatalogManagement/v4/productSpecification/spec-mobile-postpaid",
+    "name": "Mobile Postpaid Specification",
+    "description": "Configurable postpaid mobile specification with data, voice and SMS allowances.",
+    "version": "4.0",
+    "brand": "merrt",
+    "productNumber": "MOB-PSP-001",
+    "isBundle": false,
+    "lifecycleStatus": "ACTIVE",
+    "lastUpdate": "{{__now}}",
+    "validFor": { "startDateTime": "2024-01-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productSpecCharacteristic": [
+      {
+        "id": "char-data-allowance", "name": "dataAllowance", "valueType": "Number",
+        "configurable": true, "isUnique": true, "minCardinality": 1, "maxCardinality": 1,
+        "productSpecCharacteristicValue": [
+          { "value": 20, "valueType": "Number", "unitOfMeasure": "GB", "isDefault": true, "@type": "ProductSpecCharacteristicValue" },
+          { "value": 50, "valueType": "Number", "unitOfMeasure": "GB", "@type": "ProductSpecCharacteristicValue" },
+          { "value": 100, "valueType": "Number", "unitOfMeasure": "GB", "@type": "ProductSpecCharacteristicValue" }
+        ],
+        "@type": "ProductSpecCharacteristic"
+      },
+      {
+        "id": "char-voice-minutes", "name": "voiceMinutes", "valueType": "Number",
+        "configurable": true, "isUnique": true, "minCardinality": 1, "maxCardinality": 1,
+        "productSpecCharacteristicValue": [
+          { "value": 1000, "valueType": "Number", "unitOfMeasure": "min", "isDefault": true, "@type": "ProductSpecCharacteristicValue" },
+          { "value": -1, "valueType": "Number", "unitOfMeasure": "min", "@type": "ProductSpecCharacteristicValue" }
+        ],
+        "@type": "ProductSpecCharacteristic"
+      },
+      {
+        "id": "char-5g-enabled", "name": "is5gEnabled", "valueType": "Boolean",
+        "configurable": false, "isUnique": true, "minCardinality": 1, "maxCardinality": 1,
+        "productSpecCharacteristicValue": [ { "value": true, "valueType": "Boolean", "isDefault": true, "@type": "ProductSpecCharacteristicValue" } ],
+        "@type": "ProductSpecCharacteristic"
+      }
+    ],
+    "@type": "ProductSpecification",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/ProductSpecification.json"
+  },
+  {
+    "id": "spec-mobile-prepaid",
+    "href": "/tmf-api/productCatalogManagement/v4/productSpecification/spec-mobile-prepaid",
+    "name": "Mobile Prepaid Specification",
+    "description": "Prepaid mobile specification with credit-based usage and top-up support.",
+    "version": "4.0",
+    "brand": "merrt",
+    "productNumber": "MOB-PPD-001",
+    "isBundle": false,
+    "lifecycleStatus": "ACTIVE",
+    "lastUpdate": "{{__now}}",
+    "validFor": { "startDateTime": "2024-01-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productSpecCharacteristic": [
+      {
+        "id": "char-validity-days", "name": "validityDays", "valueType": "Number",
+        "configurable": true, "isUnique": true, "minCardinality": 1, "maxCardinality": 1,
+        "productSpecCharacteristicValue": [
+          { "value": 7, "valueType": "Number", "unitOfMeasure": "days", "@type": "ProductSpecCharacteristicValue" },
+          { "value": 30, "valueType": "Number", "unitOfMeasure": "days", "isDefault": true, "@type": "ProductSpecCharacteristicValue" }
+        ],
+        "@type": "ProductSpecCharacteristic"
+      },
+      {
+        "id": "char-included-data", "name": "includedData", "valueType": "Number",
+        "configurable": true, "isUnique": true, "minCardinality": 1, "maxCardinality": 1,
+        "productSpecCharacteristicValue": [ { "value": 10, "valueType": "Number", "unitOfMeasure": "GB", "isDefault": true, "@type": "ProductSpecCharacteristicValue" } ],
+        "@type": "ProductSpecCharacteristic"
+      }
+    ],
+    "@type": "ProductSpecification",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/ProductSpecification.json"
+  },
+  {
+    "id": "spec-enterprise-pool",
+    "href": "/tmf-api/productCatalogManagement/v4/productSpecification/spec-enterprise-pool",
+    "name": "Enterprise Pool Specification",
+    "description": "Pooled-data enterprise specification with SLA-backed connectivity and management portal.",
+    "version": "4.0",
+    "brand": "merrt",
+    "productNumber": "ENT-POOL-001",
+    "isBundle": true,
+    "lifecycleStatus": "LAUNCHED",
+    "lastUpdate": "{{__now}}",
+    "validFor": { "startDateTime": "2024-06-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productSpecCharacteristic": [
+      {
+        "id": "char-pool-size", "name": "poolSize", "valueType": "Number",
+        "configurable": true, "isUnique": true, "minCardinality": 1, "maxCardinality": 1,
+        "productSpecCharacteristicValue": [
+          { "value": 500, "valueType": "Number", "unitOfMeasure": "GB", "isDefault": true, "@type": "ProductSpecCharacteristicValue" },
+          { "value": 1000, "valueType": "Number", "unitOfMeasure": "GB", "@type": "ProductSpecCharacteristicValue" }
+        ],
+        "@type": "ProductSpecCharacteristic"
+      },
+      {
+        "id": "char-max-lines", "name": "maxLines", "valueType": "Number",
+        "configurable": true, "isUnique": true, "minCardinality": 1, "maxCardinality": 1,
+        "productSpecCharacteristicValue": [ { "value": 50, "valueType": "Number", "unitOfMeasure": "line", "isDefault": true, "@type": "ProductSpecCharacteristicValue" } ],
+        "@type": "ProductSpecCharacteristic"
+      },
+      {
+        "id": "char-sla", "name": "slaUptime", "valueType": "String",
+        "configurable": false, "isUnique": true, "minCardinality": 1, "maxCardinality": 1,
+        "productSpecCharacteristicValue": [ { "value": "99.95%", "valueType": "String", "isDefault": true, "@type": "ProductSpecCharacteristicValue" } ],
+        "@type": "ProductSpecCharacteristic"
+      }
+    ],
+    "@type": "ProductSpecification",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/ProductSpecification.json"
+  }
+]

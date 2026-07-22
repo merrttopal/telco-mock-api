@@ -1,0 +1,8 @@
+{
+  "code": "MERRT-PAYMENT-DECLINED",
+  "reason": "Payment declined",
+  "message": "The payment method declined the transaction. Please retry with a different instrument.",
+  "status": "402",
+  "referenceError": "https://api.merrt.com.tr/docs/errors#payment-declined",
+  "@type": "Error"
+}

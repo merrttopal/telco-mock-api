@@ -1,0 +1,8 @@
+{
+  "quoteId": "{{quoteId|__uuid}}",
+  "customerId": "{{customerId}}",
+  "validationDate": "{{__now}}",
+  "valid": true,
+  "issues": [],
+  "@type": "QuoteValidationResult"
+}

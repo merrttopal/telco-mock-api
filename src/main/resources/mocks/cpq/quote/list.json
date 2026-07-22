@@ -1,0 +1,42 @@
+[
+  {
+    "id": "quote-001",
+    "href": "/tmf-api/quoteManagement/v4/quote/quote-001",
+    "version": "1",
+    "quoteDate": "2026-04-10T10:00:00Z",
+    "state": "approved",
+    "category": "consumer",
+    "relatedParty": [{ "id": "cust-1001", "name": "Demo Customer One", "role": "Customer", "@type": "RelatedParty" }],
+    "quoteTotalPrice": [
+      { "priceType": "recurring", "price": { "unit": "TRY", "value": 899.90, "@type": "Money" }, "@type": "QuoteTotalPrice" }
+    ],
+    "@type": "Quote", "@baseType": "Entity"
+  },
+  {
+    "id": "quote-002",
+    "href": "/tmf-api/quoteManagement/v4/quote/quote-002",
+    "version": "1",
+    "quoteDate": "2026-04-22T14:35:00Z",
+    "state": "pending",
+    "category": "enterprise",
+    "relatedParty": [{ "id": "cust-2050", "name": "Demo Enterprise B.V.", "role": "Customer", "@type": "RelatedParty", "@referredType": "Organization" }],
+    "quoteTotalPrice": [
+      { "priceType": "recurring", "price": { "unit": "TRY", "value": 4990.00, "@type": "Money" }, "@type": "QuoteTotalPrice" }
+    ],
+    "@type": "Quote", "@baseType": "Entity"
+  },
+  {
+    "id": "quote-003",
+    "href": "/tmf-api/quoteManagement/v4/quote/quote-003",
+    "version": "2",
+    "quoteDate": "2026-05-01T09:12:00Z",
+    "state": "accepted",
+    "category": "consumer",
+    "relatedParty": [{ "id": "cust-1077", "name": "Demo Customer Two", "role": "Customer", "@type": "RelatedParty" }],
+    "quoteTotalPrice": [
+      { "priceType": "recurring", "price": { "unit": "TRY", "value": 549.90, "@type": "Money" }, "@type": "QuoteTotalPrice" },
+      { "priceType": "oneTime", "price": { "unit": "TRY", "value": 199.00, "@type": "Money" }, "@type": "QuoteTotalPrice" }
+    ],
+    "@type": "Quote", "@baseType": "Entity"
+  }
+]

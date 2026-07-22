@@ -1,0 +1,36 @@
+{
+  "id": "cust-{{__random:100000-999999}}",
+  "href": "/tmf-api/customerManagement/v4/customer/cust-{{__random:100000-999999}}",
+  "name": "{{name}}",
+  "partyType": "{{partyType|Individual}}",
+  "firstName": "{{firstName}}",
+  "lastName": "{{lastName}}",
+  "tradingName": "{{tradingName}}",
+  "status": "{{status|ACTIVE}}",
+  "statusReason": "Customer created via merrt.com.tr mock engine",
+  "segment": "{{segment|CONSUMER}}",
+  "country": "{{country|TR}}",
+  "preferredLanguage": "{{preferredLanguage|en}}",
+  "creationDate": "{{__now}}",
+  "lastUpdate": "{{__now}}",
+  "validFor": { "startDateTime": "{{__now}}", "@type": "TimePeriod" },
+  "contactMedium": [
+    {
+      "mediumType": "Email",
+      "preferred": true,
+      "characteristic": { "emailAddress": "{{email}}", "@type": "EmailContact" },
+      "@type": "ContactMedium"
+    },
+    {
+      "mediumType": "Phone",
+      "preferred": false,
+      "characteristic": { "phoneNumber": "{{phoneNumber}}", "@type": "PhoneContact" },
+      "@type": "ContactMedium"
+    }
+  ],
+  "characteristic": [],
+  "relatedParty": [],
+  "@type": "Customer",
+  "@baseType": "Entity",
+  "@schemaLocation": "https://api.merrt.com.tr/schema/tmf629/Customer.json"
+}

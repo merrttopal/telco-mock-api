@@ -1,0 +1,8 @@
+{
+  "code": "MERRT-NOT-FOUND",
+  "reason": "Resource not found",
+  "message": "The requested resource does not exist in the mock catalog.",
+  "status": "404",
+  "referenceError": "https://api.merrt.com.tr/docs/errors#not-found",
+  "@type": "Error"
+}

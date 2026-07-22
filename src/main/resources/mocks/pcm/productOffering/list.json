@@ -1,0 +1,232 @@
+[
+  {
+    "id": "offer-infinity-fiber",
+    "href": "/tmf-api/productCatalogManagement/v4/productOffering/offer-infinity-fiber",
+    "name": "Infinity Fiber Bundle",
+    "description": "Triple-play bundle: 1 Gbps fibre internet + unlimited national voice + TV streaming.",
+    "version": "4.0",
+    "lifecycleStatus": "LAUNCHED",
+    "lastUpdate": "{{__now}}",
+    "isBundle": true,
+    "isSellable": true,
+    "validFor": { "startDateTime": "2024-01-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productSpecification": {
+      "id": "spec-fiber-1g", "name": "Fibre 1 Gbps Specification",
+      "@type": "ProductSpecificationRef", "@referredType": "ProductSpecification"
+    },
+    "category": [
+      { "id": "category-fibre", "name": "Fibre Broadband", "@type": "CategoryRef", "@referredType": "Category" },
+      { "id": "category-postpaid", "name": "Postpaid Plans", "@type": "CategoryRef", "@referredType": "Category" }
+    ],
+    "productOfferingPrice": [
+      { "id": "price-infinity-fiber-recurring", "name": "Monthly fee", "@type": "ProductOfferingPriceRef", "@referredType": "ProductOfferingPrice" },
+      { "id": "price-infinity-fiber-onetime", "name": "Installation fee", "@type": "ProductOfferingPriceRef", "@referredType": "ProductOfferingPrice" }
+    ],
+    "bundledProductOffering": [
+      { "id": "offer-fiber-1g", "name": "Fibre 1 Gbps", "lowerLimit": 1, "upperLimit": 1, "@type": "BundledProductOffering", "@referredType": "ProductOffering" },
+      { "id": "offer-voice-unlimited", "name": "Unlimited Voice", "lowerLimit": 1, "upperLimit": 1, "@type": "BundledProductOffering", "@referredType": "ProductOffering" },
+      { "id": "offer-tv-premium", "name": "Premium TV", "lowerLimit": 0, "upperLimit": 1, "@type": "BundledProductOffering", "@referredType": "ProductOffering" }
+    ],
+    "channel": [
+      { "id": "channel-online", "name": "Online", "@type": "ChannelRef", "@referredType": "Channel" },
+      { "id": "channel-retail", "name": "Retail Store", "@type": "ChannelRef", "@referredType": "Channel" }
+    ],
+    "marketSegment": [
+      { "id": "segment-consumer", "name": "Consumer", "@type": "MarketSegmentRef", "@referredType": "MarketSegment" }
+    ],
+    "@type": "ProductOffering",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/ProductOffering.json"
+  },
+  {
+    "id": "offer-standard-mobile",
+    "href": "/tmf-api/productCatalogManagement/v4/productOffering/offer-standard-mobile",
+    "name": "Standard Mobile Plan",
+    "description": "20 GB data, 1000 minutes, 1000 SMS - perfect for everyday connectivity.",
+    "version": "4.0",
+    "lifecycleStatus": "ACTIVE",
+    "lastUpdate": "{{__now}}",
+    "isBundle": false,
+    "isSellable": true,
+    "validFor": { "startDateTime": "2024-01-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productSpecification": {
+      "id": "spec-mobile-postpaid", "name": "Mobile Postpaid Specification",
+      "@type": "ProductSpecificationRef", "@referredType": "ProductSpecification"
+    },
+    "category": [
+      { "id": "category-postpaid", "name": "Postpaid Plans", "@type": "CategoryRef", "@referredType": "Category" }
+    ],
+    "productOfferingPrice": [
+      { "id": "price-standard-mobile-recurring", "name": "Monthly fee", "@type": "ProductOfferingPriceRef", "@referredType": "ProductOfferingPrice" }
+    ],
+    "channel": [
+      { "id": "channel-online", "name": "Online", "@type": "ChannelRef", "@referredType": "Channel" },
+      { "id": "channel-retail", "name": "Retail Store", "@type": "ChannelRef", "@referredType": "Channel" },
+      { "id": "channel-callcenter", "name": "Call Center", "@type": "ChannelRef", "@referredType": "Channel" }
+    ],
+    "marketSegment": [
+      { "id": "segment-consumer", "name": "Consumer", "@type": "MarketSegmentRef", "@referredType": "MarketSegment" }
+    ],
+    "@type": "ProductOffering",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/ProductOffering.json"
+  },
+  {
+    "id": "offer-pro-mobile",
+    "href": "/tmf-api/productCatalogManagement/v4/productOffering/offer-pro-mobile",
+    "name": "Pro Mobile Plan 100GB",
+    "description": "100 GB data, unlimited minutes & SMS, 5G access, EU roaming included.",
+    "version": "4.0",
+    "lifecycleStatus": "LAUNCHED",
+    "lastUpdate": "{{__now}}",
+    "isBundle": false,
+    "isSellable": true,
+    "validFor": { "startDateTime": "2024-03-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productSpecification": {
+      "id": "spec-mobile-postpaid", "name": "Mobile Postpaid Specification",
+      "@type": "ProductSpecificationRef", "@referredType": "ProductSpecification"
+    },
+    "category": [
+      { "id": "category-postpaid", "name": "Postpaid Plans", "@type": "CategoryRef", "@referredType": "Category" }
+    ],
+    "productOfferingPrice": [
+      { "id": "price-pro-mobile-recurring", "name": "Monthly fee", "@type": "ProductOfferingPriceRef", "@referredType": "ProductOfferingPrice" }
+    ],
+    "channel": [
+      { "id": "channel-online", "name": "Online", "@type": "ChannelRef", "@referredType": "Channel" },
+      { "id": "channel-retail", "name": "Retail Store", "@type": "ChannelRef", "@referredType": "Channel" }
+    ],
+    "marketSegment": [
+      { "id": "segment-consumer", "name": "Consumer", "@type": "MarketSegmentRef", "@referredType": "MarketSegment" }
+    ],
+    "@type": "ProductOffering",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/ProductOffering.json"
+  },
+  {
+    "id": "offer-flex-prepaid",
+    "href": "/tmf-api/productCatalogManagement/v4/productOffering/offer-flex-prepaid",
+    "name": "Flex Prepaid 10GB",
+    "description": "Pay-as-you-go prepaid pack with 10 GB data and 500 voice minutes, valid for 30 days.",
+    "version": "4.0",
+    "lifecycleStatus": "ACTIVE",
+    "lastUpdate": "{{__now}}",
+    "isBundle": false,
+    "isSellable": true,
+    "validFor": { "startDateTime": "2024-01-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productSpecification": {
+      "id": "spec-mobile-prepaid", "name": "Mobile Prepaid Specification",
+      "@type": "ProductSpecificationRef", "@referredType": "ProductSpecification"
+    },
+    "category": [
+      { "id": "category-prepaid", "name": "Prepaid Plans", "@type": "CategoryRef", "@referredType": "Category" }
+    ],
+    "productOfferingPrice": [
+      { "id": "price-flex-prepaid-onetime", "name": "Top-up price", "@type": "ProductOfferingPriceRef", "@referredType": "ProductOfferingPrice" }
+    ],
+    "channel": [
+      { "id": "channel-online", "name": "Online", "@type": "ChannelRef", "@referredType": "Channel" },
+      { "id": "channel-retail", "name": "Retail Store", "@type": "ChannelRef", "@referredType": "Channel" }
+    ],
+    "marketSegment": [
+      { "id": "segment-consumer", "name": "Consumer", "@type": "MarketSegmentRef", "@referredType": "MarketSegment" }
+    ],
+    "@type": "ProductOffering",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/ProductOffering.json"
+  },
+  {
+    "id": "offer-traveler-roaming",
+    "href": "/tmf-api/productCatalogManagement/v4/productOffering/offer-traveler-roaming",
+    "name": "Traveler Roaming Pack",
+    "description": "5 GB roaming data + 100 minutes incoming/outgoing in EU and TR neighbours, valid 7 days.",
+    "version": "4.0",
+    "lifecycleStatus": "ACTIVE",
+    "lastUpdate": "{{__now}}",
+    "isBundle": false,
+    "isSellable": true,
+    "validFor": { "startDateTime": "2024-06-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productSpecification": {
+      "id": "spec-roaming-pack", "name": "Roaming Pack Specification",
+      "@type": "ProductSpecificationRef", "@referredType": "ProductSpecification"
+    },
+    "category": [
+      { "id": "category-prepaid", "name": "Prepaid Plans", "@type": "CategoryRef", "@referredType": "Category" }
+    ],
+    "productOfferingPrice": [
+      { "id": "price-traveler-onetime", "name": "Pack price", "@type": "ProductOfferingPriceRef", "@referredType": "ProductOfferingPrice" }
+    ],
+    "channel": [
+      { "id": "channel-online", "name": "Online", "@type": "ChannelRef", "@referredType": "Channel" }
+    ],
+    "marketSegment": [
+      { "id": "segment-consumer", "name": "Consumer", "@type": "MarketSegmentRef", "@referredType": "MarketSegment" }
+    ],
+    "@type": "ProductOffering",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/ProductOffering.json"
+  },
+  {
+    "id": "offer-home-essentials",
+    "href": "/tmf-api/productCatalogManagement/v4/productOffering/offer-home-essentials",
+    "name": "Home Essentials 100Mbps",
+    "description": "Entry-level fibre internet for small households - 100 Mbps download / 20 Mbps upload.",
+    "version": "4.0",
+    "lifecycleStatus": "ACTIVE",
+    "lastUpdate": "{{__now}}",
+    "isBundle": false,
+    "isSellable": true,
+    "validFor": { "startDateTime": "2024-01-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productSpecification": {
+      "id": "spec-fiber-100m", "name": "Fibre 100 Mbps Specification",
+      "@type": "ProductSpecificationRef", "@referredType": "ProductSpecification"
+    },
+    "category": [
+      { "id": "category-fibre", "name": "Fibre Broadband", "@type": "CategoryRef", "@referredType": "Category" }
+    ],
+    "productOfferingPrice": [
+      { "id": "price-home-essentials-recurring", "name": "Monthly fee", "@type": "ProductOfferingPriceRef", "@referredType": "ProductOfferingPrice" }
+    ],
+    "channel": [
+      { "id": "channel-online", "name": "Online", "@type": "ChannelRef", "@referredType": "Channel" },
+      { "id": "channel-retail", "name": "Retail Store", "@type": "ChannelRef", "@referredType": "Channel" }
+    ],
+    "marketSegment": [
+      { "id": "segment-consumer", "name": "Consumer", "@type": "MarketSegmentRef", "@referredType": "MarketSegment" }
+    ],
+    "@type": "ProductOffering",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/ProductOffering.json"
+  },
+  {
+    "id": "offer-enterprise-pool",
+    "href": "/tmf-api/productCatalogManagement/v4/productOffering/offer-enterprise-pool",
+    "name": "Enterprise Data Pool 500GB",
+    "description": "Shared 500 GB data pool for up to 50 corporate lines with SLA-backed support.",
+    "version": "4.0",
+    "lifecycleStatus": "LAUNCHED",
+    "lastUpdate": "{{__now}}",
+    "isBundle": true,
+    "isSellable": true,
+    "validFor": { "startDateTime": "2024-09-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "productSpecification": {
+      "id": "spec-enterprise-pool", "name": "Enterprise Pool Specification",
+      "@type": "ProductSpecificationRef", "@referredType": "ProductSpecification"
+    },
+    "category": [
+      { "id": "category-enterprise-mobile", "name": "Enterprise Mobile", "@type": "CategoryRef", "@referredType": "Category" }
+    ],
+    "productOfferingPrice": [
+      { "id": "price-enterprise-pool-recurring", "name": "Monthly fee", "@type": "ProductOfferingPriceRef", "@referredType": "ProductOfferingPrice" }
+    ],
+    "channel": [
+      { "id": "channel-b2b", "name": "B2B Account Manager", "@type": "ChannelRef", "@referredType": "Channel" }
+    ],
+    "marketSegment": [
+      { "id": "segment-enterprise", "name": "Enterprise", "@type": "MarketSegmentRef", "@referredType": "MarketSegment" }
+    ],
+    "@type": "ProductOffering",
+    "@baseType": "Entity",
+    "@schemaLocation": "https://api.merrt.com.tr/schema/tmf620/ProductOffering.json"
+  }
+]

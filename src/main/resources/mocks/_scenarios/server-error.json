@@ -1,0 +1,8 @@
+{
+  "code": "MERRT-INTERNAL",
+  "reason": "Internal server error",
+  "message": "An unexpected error occurred while processing the request.",
+  "status": "500",
+  "referenceError": "https://api.merrt.com.tr/docs/errors#internal",
+  "@type": "Error"
+}

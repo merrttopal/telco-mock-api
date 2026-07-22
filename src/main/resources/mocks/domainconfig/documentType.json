@@ -1,0 +1,7 @@
+[
+  { "id": "national-id", "code": "NID",      "name": "National ID Card", "isActive": true, "appliesTo": ["Individual"], "@type": "ReferenceData" },
+  { "id": "passport",    "code": "PASSPORT", "name": "Passport",         "isActive": true, "appliesTo": ["Individual"], "@type": "ReferenceData" },
+  { "id": "driving-licence", "code": "DRV", "name": "Driving Licence",   "isActive": true, "appliesTo": ["Individual"], "@type": "ReferenceData" },
+  { "id": "tax-id",      "code": "TAXID",    "name": "Tax ID Number",    "isActive": true, "appliesTo": ["Individual","Organization"], "@type": "ReferenceData" },
+  { "id": "trade-registry", "code": "TRADE", "name": "Trade Registry Certificate", "isActive": true, "appliesTo": ["Organization"], "@type": "ReferenceData" }
+]

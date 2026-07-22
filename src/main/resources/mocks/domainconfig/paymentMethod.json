@@ -1,0 +1,7 @@
+[
+  { "id": "credit-card",   "code": "CC",   "name": "Credit Card",      "category": "paymentMethod", "isActive": true, "isDefault": true,  "properties": { "secureLimit": 1000, "secure3dsRequired": true }, "@type": "ReferenceData" },
+  { "id": "bank-transfer", "code": "EFT",  "name": "Bank Transfer",    "category": "paymentMethod", "isActive": true, "isDefault": false, "properties": { "secureLimit": 0, "settlementDays": 1 }, "@type": "ReferenceData" },
+  { "id": "direct-debit",  "code": "DD",   "name": "Direct Debit",     "category": "paymentMethod", "isActive": true, "isDefault": false, "properties": { "mandateRequired": true }, "@type": "ReferenceData" },
+  { "id": "wallet",        "code": "WAL",  "name": "Digital Wallet",   "category": "paymentMethod", "isActive": true, "isDefault": false, "properties": { "providers": ["ApplePay","GooglePay","Stripe"] }, "@type": "ReferenceData" },
+  { "id": "voucher",       "code": "VCR",  "name": "Prepaid Voucher",  "category": "paymentMethod", "isActive": true, "isDefault": false, "properties": { "maxAmount": 1000 }, "@type": "ReferenceData" }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "pm-cust-1001-visa",
+    "href": "/tmf-api/paymentMethodManagement/v1/paymentMethod/pm-cust-1001-visa",
+    "name": "Visa ending in 4242",
+    "description": "Primary card on file",
+    "authorizationCode": "AUTHTKN-1234",
+    "validFor": { "startDateTime": "2024-01-01T00:00:00Z", "endDateTime": "2028-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "isPreferred": true,
+    "status": "ACTIVE",
+    "relatedParty": [{ "id": "cust-1001", "name": "Demo Customer One", "role": "Owner", "@type": "RelatedParty" }],
+    "details": { "@type": "TokenizedCard", "brand": "Visa", "lastFourDigits": "4242", "expiryMonth": 12, "expiryYear": 2028, "cardHolderName": "Demo Customer One" },
+    "@type": "PaymentMethod", "@baseType": "Entity"
+  },
+  {
+    "id": "pm-cust-1077-mc",
+    "href": "/tmf-api/paymentMethodManagement/v1/paymentMethod/pm-cust-1077-mc",
+    "name": "Mastercard ending in 5454",
+    "validFor": { "startDateTime": "2024-06-01T00:00:00Z", "endDateTime": "2027-08-31T23:59:59Z", "@type": "TimePeriod" },
+    "isPreferred": true,
+    "status": "ACTIVE",
+    "relatedParty": [{ "id": "cust-1077", "name": "Demo Customer Two", "role": "Owner", "@type": "RelatedParty" }],
+    "details": { "@type": "TokenizedCard", "brand": "Mastercard", "lastFourDigits": "5454", "expiryMonth": 8, "expiryYear": 2027, "cardHolderName": "Demo Customer Two" },
+    "@type": "PaymentMethod", "@baseType": "Entity"
+  },
+  {
+    "id": "pm-cust-2050-bank-transfer",
+    "href": "/tmf-api/paymentMethodManagement/v1/paymentMethod/pm-cust-2050-bank-transfer",
+    "name": "Corporate IBAN",
+    "validFor": { "startDateTime": "2024-01-01T00:00:00Z", "endDateTime": "2099-12-31T23:59:59Z", "@type": "TimePeriod" },
+    "isPreferred": true,
+    "status": "ACTIVE",
+    "relatedParty": [{ "id": "cust-2050", "name": "Demo Enterprise B.V.", "role": "Owner", "@type": "RelatedParty", "@referredType": "Organization" }],
+    "details": { "@type": "BankAccount", "bankName": "Demo Bank", "iban": "TR00 0000 0000 0000 0000 0000 00", "accountHolderName": "Demo Enterprise B.V." },
+    "@type": "PaymentMethod", "@baseType": "Entity"
+  }
+]

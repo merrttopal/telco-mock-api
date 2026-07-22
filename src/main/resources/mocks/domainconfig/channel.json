@@ -1,0 +1,8 @@
+[
+  { "id": "channel-online",     "code": "ONLINE",     "name": "Online Self-Service", "isActive": true, "@type": "ReferenceData" },
+  { "id": "channel-retail",     "code": "RETAIL",     "name": "Retail Store",        "isActive": true, "@type": "ReferenceData" },
+  { "id": "channel-callcenter", "code": "CALLCENTER", "name": "Call Center",         "isActive": true, "@type": "ReferenceData" },
+  { "id": "channel-b2b",        "code": "B2B",        "name": "B2B Account Manager", "isActive": true, "@type": "ReferenceData" },
+  { "id": "channel-mobile-app", "code": "APP",        "name": "Mobile Application",  "isActive": true, "@type": "ReferenceData" },
+  { "id": "channel-partner",    "code": "PARTNER",    "name": "Partner Channel",     "isActive": true, "@type": "ReferenceData" }
+]

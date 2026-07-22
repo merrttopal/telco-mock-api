@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="api_title">merrt.com.tr Telco API Sandbox</title>
+  <meta name="description"
+    content="Production-grade TMF-compliant mock API sandbox for telecom BSS/OSS testing. Managed by Mert Topal.">
+  <meta name="keywords"
+    content="Telco API, TMF637, TMF622, TMF648, API Sandbox, Mert Topal, Telecom BSS, Java API, Mock Service">
+  <meta name="author" content="Mert Topal">
+  <link rel="canonical" href="https://api.merrt.com.tr/telco-api">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://api.merrt.com.tr/telco-api">
+  <meta property="og:title" content="Telco API Sandbox | merrt.com.tr">
+  <meta property="og:description" content="TMF-compliant telecom API playground for developers and testers.">
+  <link rel="icon"
+    href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f8fff'/><text x='50' y='66' text-anchor='middle' fill='%23fafafa' font-family='system-ui' font-weight='700' font-size='52'>m</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            'deep-slate': '#0a0f1a',
+            'card-bg': '#111827',
+            'electric-blue': '#4f8fff',
+            'emerald': '#34d399',
+            'text-primary': '#e2e8f0',
+            'text-muted': '#94a3b8',
+          },
+          animation: {
+            'blink': 'blink 1s step-end infinite',
+            'fadeInUp': 'fadeInUp 0.6s ease-out forwards',
+            'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            blink: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 20px rgba(79, 143, 255, 0.3)' },
+              '50%': { boxShadow: '0 0 35px rgba(79, 143, 255, 0.6)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-15px)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <link rel="stylesheet" type="text/css" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">
+
+  <style>
+    :root {
+      --deep-slate: #0a0f1a;
+      --card-bg-rgba: rgba(17, 25, 40, 0.65);
+      --border-rgba: rgba(255, 255, 255, 0.08);
+      --electric-blue: #4f8fff;
+      --emerald: #34d399;
+      --swagger-bg: #0d1117;
+      --swagger-surface: #111827;
+      --swagger-border: rgba(255, 255, 255, 0.06);
+      --swagger-text: #e2e8f0;
+      --swagger-text-muted: #94a3b8;
+      --swagger-input-bg: #1a1f2e;
+    }
+
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--deep-slate);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #e2e8f0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Background grid pattern */
+    .bg-grid-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Radial glows */
+    .bg-glow-1 {
+      position: fixed;
+      top: 5%;
+      left: 15%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(79, 143, 255, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .bg-glow-2 {
+      position: fixed;
+      bottom: 10%;
+      right: 10%;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    .bg-glow-3 {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(79, 143, 255, 0.03) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      animation: float 12s ease-in-out infinite;
+    }
+
+    /* Glassmorphism nav */
+    .glass-nav {
+      background: rgba(10, 15, 26, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+
+    .glass-nav.scrolled {
+      background: rgba(10, 15, 26, 0.9);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Glass card */
+    .glass-card {
+      background: rgba(17, 25, 40, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(79, 143, 255, 0.06);
+    }
+
+    .glass-card-glow {
+      background: rgba(17, 25, 40, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(79, 143, 255, 0.18);
+      border-radius: 16px;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .glass-card-glow:hover {
+      border-color: rgba(79, 143, 255, 0.4);
+      box-shadow: 0 8px 45px rgba(0, 0, 0, 0.5), 0 0 35px rgba(79, 143, 255, 0.08);
+    }
+
+    /* Gradient button */
+    .btn-gradient {
+      background: linear-gradient(135deg, #4f8fff 0%, #34d399 100%);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 10px 22px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.8rem;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 20px rgba(79, 143, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-gradient:hover {
+      box-shadow: 0 6px 30px rgba(79, 143, 255, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .btn-gradient:active {
+      transform: translateY(0);
+      box-shadow: 0 3px 12px rgba(79, 143, 255, 0.2);
+    }
+
+    .btn-outline-sm {
+      background: transparent;
+      border: 2px solid rgba(79, 143, 255, 0.45);
+      color: #e2e8f0;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 7px 16px;
+      font-size: 0.75rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-outline-sm:hover {
+      border-color: #4f8fff;
+      background: rgba(79, 143, 255, 0.08);
+      box-shadow: 0 4px 18px rgba(79, 143, 255, 0.2);
+    }
+
+    /* Language dropdown */
+    .lang-dropdown {
+      display: none;
+    }
+
+    .lang-dropdown.active {
+      display: block;
+    }
+
+    /* Skill tag */
+    .skill-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      background: rgba(79, 143, 255, 0.1);
+      border: 1px solid rgba(79, 143, 255, 0.25);
+      color: #cbd5e1;
+      transition: all 0.25s ease;
+      cursor: default;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .skill-tag:hover {
+      background: rgba(79, 143, 255, 0.18);
+      border-color: rgba(79, 143, 255, 0.5);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(79, 143, 255, 0.12);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a0f1a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(79, 143, 255, 0.3);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(79, 143, 255, 0.55);
+    }
+
+    /* ──────────────────────────────────────
+       SWAGGER UI DARK THEME OVERRIDES
+       ────────────────────────────────────── */
+    #swagger-ui {
+      background: transparent !important;
+      color: #e2e8f0 !important;
+    }
+
+    #swagger-ui .swagger-ui {
+      background: transparent !important;
+    }
+
+    /* Info section */
+    #swagger-ui .info .title {
+      color: #f1f5f9 !important;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 700 !important;
+      font-size: 1.75rem !important;
+    }
+
+    #swagger-ui .info .description p,
+    #swagger-ui .info .description,
+    #swagger-ui .info span,
+    #swagger-ui .info small {
+      color: #94a3b8 !important;
+    }
+
+    #swagger-ui .info a {
+      color: #4f8fff !important;
+    }
+
+    #swagger-ui .info a:hover {
+      color: #7aafff !important;
+    }
+
+    #swagger-ui .info hgroup.main {
+      margin-bottom: 1rem !important;
+    }
+
+    #swagger-ui .info .base-url {
+      color: #94a3b8 !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 0.8rem !important;
+      background: rgba(79, 143, 255, 0.08) !important;
+      padding: 4px 10px !important;
+      border-radius: 6px !important;
+      border: 1px solid rgba(79, 143, 255, 0.2) !important;
+    }
+
+    /* Scheme container */
+    #swagger-ui .scheme-container {
+      background: rgba(17, 25, 40, 0.5) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.06) !important;
+      border-radius: 12px !important;
+      box-shadow: none !important;
+      padding: 1rem 1.25rem !important;
+      margin-bottom: 1.5rem !important;
+    }
+
+    #swagger-ui .scheme-container .schemes-title {
+      color: #94a3b8 !important;
+    }
+
+    #swagger-ui .scheme-container select {
+      background: #1a1f2e !important;
+      color: #e2e8f0 !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      border-radius: 8px !important;
+      padding: 6px 12px !important;
+    }
+
+    /* Authorize button */
+    #swagger-ui .btn.authorize {
+      background: linear-gradient(135deg, #4f8fff 0%, #3b7fef 100%) !important;
+      color: #fff !important;
+      border: none !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+      font-family: 'Inter', sans-serif !important;
+      padding: 8px 20px !important;
+      font-size: 0.8rem !important;
+      transition: all 0.3s ease !important;
+      box-shadow: 0 4px 16px rgba(79, 143, 255, 0.25) !important;
+    }
+
+    #swagger-ui .btn.authorize:hover {
+      box-shadow: 0 6px 25px rgba(79, 143, 255, 0.4) !important;
+      transform: translateY(-1px) !important;
+    }
+
+    #swagger-ui .btn.authorize svg {
+      fill: #fff !important;
+    }
+
+    /* Operation blocks */
+    #swagger-ui .opblock-tag {
+      color: #e2e8f0 !important;
+      font-family: 'Inter', sans-serif !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+      padding: 1rem 0 !important;
+    }
+
+    #swagger-ui .opblock-tag a {
+      color: #e2e8f0 !important;
+      font-weight: 600 !important;
+      font-size: 1rem !important;
+    }
+
+    #swagger-ui .opblock-tag small {
+      color: #94a3b8 !important;
+    }
+
+    #swagger-ui .opblock-tag svg {
+      stroke: #94a3b8 !important;
+    }
+
+    #swagger-ui .opblock {
+      background: rgba(17, 25, 40, 0.45) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.05) !important;
+      border-radius: 10px !important;
+      margin-bottom: 0.75rem !important;
+      box-shadow: none !important;
+      transition: all 0.3s ease !important;
+    }
+
+    #swagger-ui .opblock:hover {
+      border-color: rgba(255, 255, 255, 0.12) !important;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    #swagger-ui .opblock .opblock-summary {
+      background: transparent !important;
+      border: none !important;
+      padding: 0.75rem 1rem !important;
+    }
+
+    #swagger-ui .opblock .opblock-summary-description {
+      color: #94a3b8 !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.8rem !important;
+    }
+
+    #swagger-ui .opblock .opblock-summary-path {
+      color: #e2e8f0 !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-weight: 500 !important;
+      font-size: 0.85rem !important;
+    }
+
+    #swagger-ui .opblock .opblock-summary-method {
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 700 !important;
+      font-size: 0.7rem !important;
+      border-radius: 6px !important;
+      padding: 4px 10px !important;
+      min-width: 55px !important;
+      text-align: center !important;
+      letter-spacing: 0.04em !important;
+    }
+
+    /* Method colors */
+    #swagger-ui .opblock.opblock-get .opblock-summary-method {
+      background: rgba(79, 143, 255, 0.2) !important;
+      color: #4f8fff !important;
+      border: 1px solid rgba(79, 143, 255, 0.35) !important;
+    }
+
+    #swagger-ui .opblock.opblock-post .opblock-summary-method {
+      background: rgba(52, 211, 153, 0.2) !important;
+      color: #34d399 !important;
+      border: 1px solid rgba(52, 211, 153, 0.35) !important;
+    }
+
+    #swagger-ui .opblock.opblock-put .opblock-summary-method {
+      background: rgba(251, 191, 36, 0.2) !important;
+      color: #fbbf24 !important;
+      border: 1px solid rgba(251, 191, 36, 0.35) !important;
+    }
+
+    #swagger-ui .opblock.opblock-delete .opblock-summary-method {
+      background: rgba(239, 68, 68, 0.2) !important;
+      color: #ef4444 !important;
+      border: 1px solid rgba(239, 68, 68, 0.35) !important;
+    }
+
+    #swagger-ui .opblock.opblock-patch .opblock-summary-method {
+      background: rgba(168, 85, 247, 0.2) !important;
+      color: #a855f7 !important;
+      border: 1px solid rgba(168, 85, 247, 0.35) !important;
+    }
+
+    /* Opblock body */
+    #swagger-ui .opblock-body {
+      background: transparent !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+    }
+
+    #swagger-ui .opblock-body pre {
+      background: #0d1117 !important;
+      border-radius: 8px !important;
+      color: #e2e8f0 !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 0.8rem !important;
+    }
+
+    #swagger-ui .opblock-body .opblock-section-header {
+      background: rgba(17, 25, 40, 0.5) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+      color: #e2e8f0 !important;
+    }
+
+    #swagger-ui .opblock-body .opblock-section-header label,
+    #swagger-ui .opblock-body .opblock-section-header span {
+      color: #94a3b8 !important;
+    }
+
+    #swagger-ui .opblock-body .opblock-section-header h4 {
+      color: #e2e8f0 !important;
+    }
+
+    /* Tables */
+    #swagger-ui table {
+      background: transparent !important;
+    }
+
+    #swagger-ui table thead tr th {
+      background: rgba(17, 25, 40, 0.6) !important;
+      color: #94a3b8 !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+      font-size: 0.75rem !important;
+      padding: 0.7rem 1rem !important;
+    }
+
+    #swagger-ui table tbody tr td {
+      color: #cbd5e1 !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 0.78rem !important;
+      padding: 0.6rem 1rem !important;
+      background: transparent !important;
+    }
+
+    /* Model box */
+    #swagger-ui .model-box {
+      background: #0d1117 !important;
+      border-radius: 10px !important;
+      border: 1px solid rgba(255, 255, 255, 0.06) !important;
+      color: #e2e8f0 !important;
+      font-family: 'JetBrains Mono', monospace !important;
+    }
+
+    #swagger-ui .model .model-title {
+      color: #e2e8f0 !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+
+    #swagger-ui .model .model-toggle {
+      color: #94a3b8 !important;
+    }
+
+    #swagger-ui .model .property.primitive,
+    #swagger-ui .model .property {
+      color: #cbd5e1 !important;
+    }
+
+    /* Response area */
+    #swagger-ui .responses-inner {
+      background: transparent !important;
+    }
+
+    #swagger-ui .response-col_status {
+      color: #e2e8f0 !important;
+      font-weight: 600 !important;
+    }
+
+    #swagger-ui .response-col_description {
+      color: #94a3b8 !important;
+    }
+
+    #swagger-ui .response-col_links {
+      color: #4f8fff !important;
+    }
+
+    /* Highlight code */
+    #swagger-ui .highlight-code {
+      background: #0d1117 !important;
+      border-radius: 8px !important;
+    }
+
+    #swagger-ui .microlight {
+      background: #0d1117 !important;
+      color: #e2e8f0 !important;
+      font-family: 'JetBrains Mono', monospace !important;
+    }
+
+    /* Inputs & textareas */
+    #swagger-ui input[type="text"],
+    #swagger-ui input[type="email"],
+    #swagger-ui input[type="password"],
+    #swagger-ui textarea,
+    #swagger-ui select {
+      background: #1a1f2e !important;
+      color: #e2e8f0 !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      border-radius: 8px !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 0.8rem !important;
+      padding: 8px 12px !important;
+      transition: all 0.2s ease !important;
+    }
+
+    #swagger-ui input:focus,
+    #swagger-ui textarea:focus,
+    #swagger-ui select:focus {
+      border-color: #4f8fff !important;
+      box-shadow: 0 0 0 3px rgba(79, 143, 255, 0.1) !important;
+      outline: none !important;
+    }
+
+    /* Buttons inside swagger */
+    #swagger-ui .btn {
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+      border-radius: 8px !important;
+      font-size: 0.78rem !important;
+      transition: all 0.3s ease !important;
+    }
+
+    #swagger-ui .btn.execute {
+      background: linear-gradient(135deg, #4f8fff 0%, #34d399 100%) !important;
+      color: #fff !important;
+      border: none !important;
+      box-shadow: 0 4px 16px rgba(79, 143, 255, 0.25) !important;
+    }
+
+    #swagger-ui .btn.execute:hover {
+      box-shadow: 0 6px 25px rgba(79, 143, 255, 0.4) !important;
+      transform: translateY(-1px) !important;
+    }
+
+    #swagger-ui .btn.cancel {
+      background: transparent !important;
+      color: #94a3b8 !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    }
+
+    #swagger-ui .btn.cancel:hover {
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      color: #e2e8f0 !important;
+    }
+
+    #swagger-ui .btn.close {
+      color: #94a3b8 !important;
+    }
+
+    /* Auth modal */
+    #swagger-ui .dialog-ux {
+      background: rgba(10, 15, 26, 0.95) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
+    }
+
+    #swagger-ui .dialog-ux .modal-ux {
+      background: #111827 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 16px !important;
+    }
+
+    #swagger-ui .dialog-ux .modal-ux-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+      color: #e2e8f0 !important;
+    }
+
+    #swagger-ui .dialog-ux .modal-ux-header h3 {
+      color: #f1f5f9 !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+
+    #swagger-ui .dialog-ux .modal-ux-content {
+      color: #e2e8f0 !important;
+    }
+
+    #swagger-ui .dialog-ux .modal-ux-content label {
+      color: #94a3b8 !important;
+    }
+
+    #swagger-ui .auth-btn-wrapper .btn-done {
+      background: linear-gradient(135deg, #4f8fff 0%, #34d399 100%) !important;
+      color: #fff !important;
+      border: none !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+    }
+
+    #swagger-ui .auth-btn-wrapper .btn-clear {
+      background: transparent !important;
+      color: #94a3b8 !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: 8px !important;
+    }
+
+    /* Loading spinner */
+    #swagger-ui .loading-container .loading {
+      color: #4f8fff !important;
+    }
+
+    /* Parameter table */
+    #swagger-ui .parameters-col_name {
+      color: #e2e8f0 !important;
+      font-weight: 500 !important;
+    }
+
+    #swagger-ui .parameters-col_description {
+      color: #94a3b8 !important;
+    }
+
+    /* Markdown inside swagger */
+    #swagger-ui .markdown p,
+    #swagger-ui .markdown {
+      color: #cbd5e1 !important;
+    }
+
+    #swagger-ui .markdown code {
+      background: rgba(79, 143, 255, 0.12) !important;
+      color: #4f8fff !important;
+      padding: 2px 6px !important;
+      border-radius: 4px !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 0.78rem !important;
+    }
+
+    #swagger-ui .markdown pre {
+      background: #0d1117 !important;
+      border-radius: 8px !important;
+    }
+
+    #swagger-ui .markdown pre code {
+      background: transparent !important;
+      color: #e2e8f0 !important;
+      padding: 0 !important;
+    }
+
+    /* Response headers */
+    #swagger-ui .response-controls {
+      border-top: 1px solid rgba(255, 255, 255, 0.04) !important;
+    }
+
+    /* Try-it-out button */
+    #swagger-ui .try-out__btn {
+      background: transparent !important;
+      border: 2px solid rgba(79, 143, 255, 0.4) !important;
+      color: #4f8fff !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.75rem !important;
+      transition: all 0.3s ease !important;
+    }
+
+    #swagger-ui .try-out__btn:hover {
+      background: rgba(79, 143, 255, 0.08) !important;
+      border-color: #4f8fff !important;
+      box-shadow: 0 4px 18px rgba(79, 143, 255, 0.2) !important;
+    }
+
+    /* Expand/collapse arrows */
+    #swagger-ui .expand-operation svg,
+    #swagger-ui .expand-operation {
+      stroke: #94a3b8 !important;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      #swagger-ui .info .title {
+        font-size: 1.35rem !important;
+      }
+
+      #swagger-ui .opblock .opblock-summary {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+      }
+
+      #swagger-ui .opblock .opblock-summary-path {
+        font-size: 0.75rem !important;
+        word-break: break-all !important;
+      }
+
+      .glass-nav .nav-meta {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #swagger-ui .scheme-container {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+      }
+
+      #swagger-ui .btn.authorize {
+        width: 100% !important;
+        justify-content: center !important;
+      }
+
+      .btn-gradient {
+        padding: 8px 16px !important;
+        font-size: 0.7rem !important;
+      }
+
+      .btn-outline-sm {
+        padding: 6px 12px !important;
+        font-size: 0.68rem !important;
+      }
+    }
+
+    /* Selection */
+    ::selection {
+      background: rgba(79, 143, 255, 0.3);
+      color: #fff;
+    }
+
+    /* Fade-in animation for elements */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    .animate-in-delay-1 {
+      animation-delay: 0.1s;
+    }
+
+    /* ──────────────────────────────────────
+       LIGHT MODE OVERRIDES
+       ────────────────────────────────────── */
+    html:not(.dark) body {
+      background-color: #f8fafc !important;
+      color: #1e293b !important;
+    }
+
+    html:not(.dark) .bg-grid-pattern {
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px) !important;
+    }
+
+    html:not(.dark) .glass-nav {
+      background: rgba(255, 255, 255, 0.8) !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    }
+
+    html:not(.dark) .glass-card,
+    html:not(.dark) .glass-card-glow {
+      background: rgba(255, 255, 255, 0.7) !important;
+      border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    }
+
+    html:not(.dark) .text-white {
+      color: #1e293b !important;
+    }
+
+    html:not(.dark) .text-text-muted {
+      color: #64748b !important;
+    }
+
+    html:not(.dark) .skill-tag {
+      background: rgba(79, 143, 255, 0.08) !important;
+      border-color: rgba(79, 143, 255, 0.2) !important;
+      color: #334155 !important;
+    }
+
+    html:not(.dark) #swagger-ui .opblock {
+      background: rgba(255, 255, 255, 0.7) !important;
+      border-color: rgba(0, 0, 0, 0.06) !important;
+    }
+
+    html:not(.dark) #swagger-ui .opblock-body pre,
+    html:not(.dark) #swagger-ui .microlight,
+    html:not(.dark) #swagger-ui .model-box {
+      background: #f1f5f9 !important;
+      color: #1e293b !important;
+    }
+
+    html:not(.dark) #swagger-ui input,
+    html:not(.dark) #swagger-ui textarea,
+    html:not(.dark) #swagger-ui select {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      border-color: rgba(0, 0, 0, 0.1) !important;
+    }
+
+    html:not(.dark) #swagger-ui .scheme-container {
+      background: rgba(255, 255, 255, 0.7) !important;
+      border-color: rgba(0, 0, 0, 0.06) !important;
+    }
+
+    html:not(.dark) .bg-white\/5 {
+      background-color: rgba(0, 0, 0, 0.04) !important;
+    }
+
+    html:not(.dark) .hover\:bg-white\/5:hover {
+      background-color: rgba(0, 0, 0, 0.06) !important;
+    }
+
+    html:not(.dark) .border-white\/8 {
+      border-color: rgba(0, 0, 0, 0.08) !important;
+    }
+  </style>
+</head>
+
+<body class="bg-deep-slate text-text-primary antialiased">
+
+  <!-- Background Design Elements -->
+  <div class="bg-grid-pattern"></div>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+  <div class="bg-glow-3"></div>
+
+  <!-- ────────────────────────────────────
+    NAVIGATION BAR
+    ──────────────────────────────────── -->
+  <nav id="navbar" class="fixed w-full z-50 glass-nav top-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo & Title -->
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 bg-gradient-to-br from-electric-blue to-emerald rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-electric-blue/20 flex-shrink-0">
+            m
+          </div>
+          <div class="hidden sm:block nav-meta">
+            <h1 class="text-sm font-bold tracking-tight text-white leading-tight" data-i18n="api_title">
+              merrt.com.tr Telco API Sandbox
+            </h1>
+            <p class="text-[10px] text-text-muted font-medium uppercase tracking-wider" data-i18n="api_subtitle">
+              TMF-compliant playground
+            </p>
+          </div>
+        </div>
+
+        <!-- Right side controls -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <!-- Quick links -->
+          <a href="v3/api-docs" target="_blank"
+            class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold text-text-muted hover:text-electric-blue transition-colors uppercase tracking-wider">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+            OpenAPI
+          </a>
+          <a href="_meta/info" target="_blank"
+            class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold text-text-muted hover:text-emerald transition-colors uppercase tracking-wider">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Health
+          </a>
+
+          <div class="h-5 w-[1px] bg-white/8 mx-1 hidden md:block"></div>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle"
+            class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-text-muted hover:text-white transition-all duration-200"
+            aria-label="Toggle theme">
+            <!-- Sun icon (shows in dark mode) -->
+            <svg id="theme-toggle-light-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+              </path>
+            </svg>
+            <!-- Moon icon (shows in light mode) -->
+            <svg id="theme-toggle-dark-icon" class="hidden w-4 h-4" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+          </button>
+
+          <!-- Language Selector -->
+          <div id="lang-selector"
+            class="relative cursor-pointer py-1.5 px-2.5 rounded-lg hover:bg-white/5 transition-colors select-none">
+            <div
+              class="flex items-center gap-1.5 text-[11px] font-bold text-text-muted hover:text-white transition-colors">
+              <span id="current-lang-text">EN</span>
+              <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+            <div
+              class="lang-dropdown absolute right-0 mt-2 w-36 rounded-xl shadow-2xl bg-card-bg border border-white/8 overflow-hidden z-50 backdrop-blur-xl">
+              <button onclick="setLanguage('en')"
+                class="w-full text-left px-4 py-2.5 text-[11px] font-semibold text-text-muted hover:text-white hover:bg-white/5 transition-colors">EN
+                — English</button>
+              <button onclick="setLanguage('tr')"
+                class="w-full text-left px-4 py-2.5 text-[11px] font-semibold text-text-muted hover:text-white hover:bg-white/5 transition-colors">TR
+                — Türkçe</button>
+              <button onclick="setLanguage('de')"
+                class="w-full text-left px-4 py-2.5 text-[11px] font-semibold text-text-muted hover:text-white hover:bg-white/5 transition-colors">DE
+                — Deutsch</button>
+              <button onclick="setLanguage('fr')"
+                class="w-full text-left px-4 py-2.5 text-[11px] font-semibold text-text-muted hover:text-white hover:bg-white/5 transition-colors">FR
+                — Français</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ────────────────────────────────────
+MAIN CONTENT
+──────────────────────────────────── -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 relative z-10">
+    <!-- Hint Card -->
+    <div class="glass-card-glow p-5 sm:p-6 mb-8 border-l-[3px] border-l-electric-blue animate-in animate-in-delay-1">
+      <div class="flex items-start gap-4">
+        <div class="p-2.5 bg-electric-blue/10 rounded-xl text-electric-blue flex-shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div class="text-sm leading-relaxed text-text-muted" data-i18n="api_hint">
+          Get started — open <strong class="text-white">POST /auth/token</strong>, pick a client from the <strong
+            class="text-white">Examples</strong> dropdown (<code
+            class="text-electric-blue bg-electric-blue/10 px-1.5 py-0.5 rounded text-xs font-mono">developer</code>,
+          <code class="text-electric-blue bg-electric-blue/10 px-1.5 py-0.5 rounded text-xs font-mono">demo</code>, or
+          <code class="text-electric-blue bg-electric-blue/10 px-1.5 py-0.5 rounded text-xs font-mono">admin</code>),
+          copy the <code class="text-emerald bg-emerald/10 px-1.5 py-0.5 rounded text-xs font-mono">access_token</code>
+          from the response, then click <strong class="text-white">Authorize</strong> and paste it.
+        </div>
+      </div>
+      <!-- Quick tags -->
+      <div class="flex flex-wrap gap-2 mt-4 ml-12 sm:ml-14">
+        <span class="skill-tag">TMF637</span>
+        <span class="skill-tag">TMF622</span>
+        <span class="skill-tag">TMF648</span>
+        <span class="skill-tag">OAuth 2.0</span>
+        <span class="skill-tag">REST APIs</span>
+      </div>
+    </div>
+
+    <!-- Swagger UI Container -->
+    <div id="swagger-ui" class="bg-transparent rounded-2xl overflow-hidden animate-in animate-in-delay-2"></div>
+  </main>
+
+  <!-- ────────────────────────────────────
+FOOTER
+──────────────────────────────────── -->
+  <footer class="relative z-10 py-8 border-t border-white/5 text-center">
+    <div
+      class="flex flex-wrap items-center justify-center gap-3 text-[10px] font-bold text-text-muted uppercase tracking-widest">
+      <a href="https://merrt.com.tr" target="_blank"
+        class="text-white hover:text-electric-blue transition-colors">merrt.com.tr</a>
+      <span class="w-1 h-1 bg-text-muted/40 rounded-full"></span>
+      <a href="v3/api-docs" target="_blank" class="hover:text-electric-blue transition-colors">openapi.json</a>
+      <span class="w-1 h-1 bg-text-muted/40 rounded-full"></span>
+      <a href="_meta/info" target="_blank" class="hover:text-emerald transition-colors">health</a>
+      <span class="w-1 h-1 bg-text-muted/40 rounded-full"></span>
+      <a href="swagger-ui.html" target="_blank" class="hover:text-electric-blue transition-colors">classic ui</a>
+      <span class="w-1 h-1 bg-text-muted/40 rounded-full"></span>
+      <span class="text-text-muted">by Mert Topal</span>
+    </div>
+  </footer>
+
+  <!-- ────────────────────────────────────
+SCRIPTS
+──────────────────────────────────── -->
+  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js" charset="UTF-8"></script>
+  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-standalone-preset.js" charset="UTF-8"></script>
+
+  <script>
+    // ═══════════════════════════════════════
+    // Translations
+    // ═══════════════════════════════════════
+    const translations = {
+      en: {
+        api_title: "merrt.com.tr Telco API Sandbox",
+        api_subtitle: "TMF-compliant playground",
+        api_hint: "Get started — open <strong>POST /auth/token</strong>, pick a client from the <strong>Examples</strong> dropdown (<code>developer</code>, <code>demo</code>, or <code>admin</code>), copy the <code>access_token</code> from the response, then click <strong>Authorize</strong> and paste it."
+      },
+      tr: {
+        api_title: "merrt.com.tr Telekom API Sandbox",
+        api_subtitle: "TMF uyumlu test ortamı",
+        api_hint: "Başlamak için — <strong>POST /auth/token</strong> endpoint'ini açın, <strong>Examples</strong> listesinden bir istemci seçin (<code>developer</code>, <code>demo</code> veya <code>admin</code>), dönen <code>access_token</code> değerini kopyalayın ve yukarıdaki <strong>Authorize</strong> butonuna tıklayarak yapıştırın."
+      },
+      de: {
+        api_title: "merrt.com.tr Telekom-API-Sandbox",
+        api_subtitle: "TMF-konforme Testumgebung",
+        api_hint: "Erste Schritte — öffnen Sie <strong>POST /auth/token</strong>, wählen Sie einen Client aus dem Dropdown-Menü <strong>Examples</strong> (<code>developer</code>, <code>demo</code> oder <code>admin</code>), kopieren Sie den <code>access_token</code> aus der Antwort, klicken Sie dann auf <strong>Authorize</strong> und fügen Sie ihn ein."
+      },
+      fr: {
+        api_title: "merrt.com.tr Bac à sable API Télécom",
+        api_subtitle: "Environnement de test conforme TMF",
+        api_hint: "Pour commencer — ouvrez <strong>POST /auth/token</strong>, choisissez un client dans le menu déroulant <strong>Examples</strong> (<code>developer</code>, <code>demo</code> ou <code>admin</code>), copiez l'<code>access_token</code> de la réponse, puis cliquez sur <strong>Authorize</strong> et collez-le."
+      }
+    };
+
+    function setLanguage(lang) {
+      localStorage.setItem('merrt-lang', lang);
+      updateContent(lang);
+      // Close dropdown
+      document.querySelector('.lang-dropdown')?.classList.remove('active');
+    }
+
+    function updateContent(lang) {
+      const data = translations[lang];
+      if (!data) return;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (data[key]) el.innerHTML = data[key];
+      });
+      const langText = document.getElementById('current-lang-text');
+      if (langText) langText.textContent = lang.toUpperCase();
+    }
+
+    // ═══════════════════════════════════════
+    // Language Dropdown Toggle
+    // ═══════════════════════════════════════
+    const langSelector = document.getElementById('lang-selector');
+    const langDropdown = langSelector?.querySelector('.lang-dropdown');
+
+    if (langSelector && langDropdown) {
+      langSelector.addEventListener('click', (e) => {
+        e.stopPropagation();
+        langDropdown.classList.toggle('active');
+      });
+      document.addEventListener('click', (e) => {
+        if (!langSelector.contains(e.target)) {
+          langDropdown.classList.remove('active');
+        }
+      });
+    }
+
+    // ═══════════════════════════════════════
+    // Navbar scroll effect
+    // ═══════════════════════════════════════
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar?.classList.add('scrolled');
+      } else {
+        navbar?.classList.remove('scrolled');
+      }
+    });
+
+    // ═══════════════════════════════════════
+    // Theme Toggle
+    // ═══════════════════════════════════════
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        themeToggleLightIcon?.classList.remove('hidden');
+        themeToggleDarkIcon?.classList.add('hidden');
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeToggleDarkIcon?.classList.remove('hidden');
+        themeToggleLightIcon?.classList.add('hidden');
+      }
+      localStorage.setItem('merrt-theme', theme);
+    }
+
+    // Initialize from saved preference or system preference
+    const savedTheme = localStorage.getItem('merrt-theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+
+    themeToggleBtn?.addEventListener('click', () => {
+      const currentTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(currentTheme);
+    });
+
+    // ═══════════════════════════════════════
+    // Initialize Swagger UI
+    // ═══════════════════════════════════════
+    window.onload = function () {
+      const savedLang = localStorage.getItem('merrt-lang') || 'en';
+      updateContent(savedLang);
+
+      // Get the current context path
+      const contextPath = window.location.pathname.endsWith('/') ?
+        window.location.pathname.slice(0, -1) :
+        window.location.pathname;
+
+      const ui = SwaggerUIBundle({
+        url: "v3/api-docs",
+        dom_id: '#swagger-ui',
+        deepLinking: true,
+        displayRequestDuration: true,
+        filter: true,
+        tryItOutEnabled: true,
+        persistAuthorization: true,
+        defaultModelsExpandDepth: 0,
+        defaultModelExpandDepth: 2,
+        docExpansion: 'none',
+        tagsSorter: 'alpha',
+        operationsSorter: 'method',
+        syntaxHighlight: {
+          activate: true,
+          theme: 'agate'
+        },
+        presets: [
+          SwaggerUIBundle.presets.apis,
+          SwaggerUIStandalonePreset
+        ],
+        plugins: [
+          SwaggerUIBundle.plugins.DownloadUrl
+        ],
+        layout: "StandaloneLayout",
+        requestInterceptor: (req) => {
+          if (req.url.startsWith('/') && !req.url.startsWith(contextPath)) {
+            req.url = contextPath + req.url;
+          }
+          return req;
+        }
+      });
+
+      window.ui = ui;
+
+      // Add a small delay to let Swagger UI render, then tweak a few things
+      setTimeout(() => {
+        // Add subtle styling to the Swagger UI wrapper
+        const swaggerWrapper = document.querySelector('#swagger-ui .swagger-ui');
+        if (swaggerWrapper) {
+          swaggerWrapper.style.background = 'transparent';
+        }
+        // Style the info base-url if present
+        const baseUrlEl = document.querySelector('#swagger-ui .info .base-url');
+        if (baseUrlEl) {
+          baseUrlEl.style.color = '#94a3b8';
+          baseUrlEl.style.fontFamily = "'JetBrains Mono', monospace";
+        }
+      }, 400);
+    };
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+{
+  "id": "{{__uuid}}",
+  "href": "/tmf-api/paymentManagement/v1/payment/{{__uuid}}",
+  "name": "{{description|One-time payment}}",
+  "description": "{{description|Payment captured by merrt.com.tr mock engine}}",
+  "amount": {
+    "unit": "{{currency|TRY}}",
+    "value": "{{amount}}",
+    "@type": "Money"
+  },
+  "paymentDate": "{{__now}}",
+  "statusDate": "{{__now}}",
+  "channel": [
+    { "id": "{{channel|channel-online}}", "name": "{{channel|channel-online}}", "@type": "ChannelRef", "@referredType": "Channel" }
+  ],
+  "payer": {
+    "id": "{{customerId}}",
+    "name": "{{customerName|Anonymous Customer}}",
+    "@type": "RelatedParty",
+    "@referredType": "Customer",
+    "role": "Payer"
+  },
+  "account": {
+    "id": "{{billingAccountId|bill-acct-default}}",
+    "@type": "AccountRef",
+    "@referredType": "BillingAccount"
+  },
+  "@type": "Payment",
+  "@baseType": "Entity",
+  "@schemaLocation": "https://api.merrt.com.tr/schema/tmf676/Payment.json"
+}

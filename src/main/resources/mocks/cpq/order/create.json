@@ -1,0 +1,84 @@
+{
+  "id": "{{__uuid}}",
+  "href": "/tmf-api/productOrderingManagement/v4/productOrder/{{__uuid}}",
+  "version": "1",
+  "category": "{{category|consumer}}",
+  "description": "{{description|Product order initialised by the merrt.com.tr sandbox}}",
+  "priority": "{{priority|2}}",
+  "orderDate": "{{__now}}",
+  "stateChangeDate": "{{__now}}",
+  "state": "acknowledged",
+  "completionDate": null,
+  "expectedCompletionDate": "{{__future:7d}}",
+  "requestedStartDate": "{{requestedStartDate|__future:1d}}",
+  "requestedCompletionDate": "{{requestedCompletionDate|__future:7d}}",
+  "cancellationDate": null,
+  "cancellationReason": null,
+  "notificationContact": "{{notificationContact}}",
+  "channel": [
+    {
+      "id": "{{channel|channel-online}}",
+      "name": "{{channelName|Online Self-Service}}",
+      "@type": "RelatedChannel",
+      "@referredType": "Channel"
+    }
+  ],
+  "quote": [
+    {
+      "id": "{{quoteId|none}}",
+      "@type": "QuoteRef",
+      "@referredType": "Quote"
+    }
+  ],
+  "agreement": [
+    {
+      "id": "{{agreementId|pending-agreement}}",
+      "name": "{{agreementName|Standard subscriber agreement}}",
+      "@type": "AgreementRef",
+      "@referredType": "Agreement"
+    }
+  ],
+  "relatedParty": [
+    {
+      "id": "{{customerId}}",
+      "name": "{{customerName|Anonymous Customer}}",
+      "role": "Customer",
+      "@type": "RelatedParty",
+      "@referredType": "Individual"
+    },
+    {
+      "id": "{{payerId}}",
+      "name": "{{payerName}}",
+      "role": "Payer",
+      "@type": "RelatedParty",
+      "@referredType": "Individual"
+    },
+    {
+      "id": "{{userId|sandbox-agent}}",
+      "name": "{{userName|merrt.com.tr Sandbox Agent}}",
+      "role": "User",
+      "@type": "RelatedParty",
+      "@referredType": "User"
+    }
+  ],
+  "place": [],
+  "billingAccount": {
+    "id": "{{billingAccountId|bill-acct-pending}}",
+    "href": "/tmf-api/accountManagement/v4/billingAccount/{{billingAccountId|bill-acct-pending}}",
+    "name": "{{billingAccountName|Primary billing account}}",
+    "@type": "BillingAccountRef",
+    "@referredType": "BillingAccount"
+  },
+  "productOrderItem": [],
+  "orderTotalPrice": [],
+  "note": [],
+  "attachment": [],
+  "externalId": [],
+  "payment": [],
+  "productOfferingQualification": [],
+  "fulfillmentExecutionDetail": null,
+  "errorMessage": [],
+  "@type": "ProductOrder",
+  "@baseType": "Entity",
+  "@schemaLocation": "https://api.merrt.com.tr/schema/tmf622/ProductOrder.json"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "prod-asset-{{__uuid}}",
+  "href": "/tmf-api/productInventory/v4/product/prod-asset-{{__uuid}}",
+  "name": "{{name|New product instance}}",
+  "description": "{{description|Product created by merrt.com.tr sandbox}}",
+  "status": "{{status|created}}",
+  "statusReason": "Provisioned via API",
+  "isBundle": "{{isBundle|false}}",
+  "isCustomerVisible": true,
+  "startDate": "{{__now}}",
+  "orderDate": "{{__now}}",
+  "productSerialNumber": "{{productSerialNumber|SN-PLACEHOLDER}}",
+  "productOffering": {
+    "id": "{{productOfferingId}}",
+    "@type": "ProductOfferingRef",
+    "@referredType": "ProductOffering"
+  },
+  "relatedParty": [
+    {
+      "id": "{{customerId}}",
+      "name": "{{customerName|Anonymous Customer}}",
+      "role": "Customer",
+      "@type": "RelatedParty"
+    }
+  ],
+  "billingAccount": {
+    "id": "{{billingAccountId|bill-acct-pending}}",
+    "@type": "AccountRef",
+    "@referredType": "BillingAccount"
+  },
+  "productCharacteristic": [],
+  "@type": "Product",
+  "@baseType": "Entity",
+  "@schemaLocation": "https://api.merrt.com.tr/schema/tmf637/Product.json"
+}
